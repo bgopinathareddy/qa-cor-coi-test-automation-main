@@ -1,0 +1,72 @@
+name: 4 Shard Playwright Tests
+
+on:
+  workflow_dispatch: # Manual trigger only
+
+jobs:
+  run-playwright-tests:
+    runs-on: self-hosted
+    strategy:
+      fail-fast: false  # Ensure all shards run even if one fails
+      matrix:
+        shard: [1/4, 2/4, 3/4, 4/4]
+
+    continue-on-error: true  # Prevent individual shard failure from stopping the matrix
+
+    container:
+      image: mcr.microsoft.com/playwright:v1.49.0-jammy
+
+    env:
+      BAD_USERNAME: ${{ secrets.BAD_USERNAME || 'badqatestuser11@burnsmcd.com' }}
+      USERNAME: ${{ secrets.USERNAME || 'qatestuser1@burnsmcd.com' }}
+      PASSWORD: ${{ secrets.PASSWORD }}
+      TEST_URL: ${{ secrets.TEST_URL || 'https://andi.burnsmcd.ai/' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps
+
+      - name: Run Playwright Tests - Shard ${{ matrix.shard }}
+        run: npx playwright test --shard=${{ matrix.shard }} --reporter=json
+
+      - name: Upload Shard Report - ${{ matrix.shard }}
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-report-${{ matrix.shard }}
+          path: playwright-report
+
+  merge-reports:
+    needs: run-playwright-tests
+    runs-on: self-hosted
+    container:
+      image: mcr.microsoft.com/playwright:v1.49.0-jammy
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download All Shard Reports
+        uses: actions/download-artifact@v4
+        with:
+          path: merged-reports
+
+      - name: Merge Shard Reports to HTML
+        run: |
+          npx playwright merge-reports --reporter html merged-reports/**/playwright-report
+      - name: Upload Merged Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: merged-playwright-report
+          path: playwright-report
