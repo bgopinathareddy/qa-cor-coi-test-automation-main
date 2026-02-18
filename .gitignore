@@ -9,3 +9,5 @@ reports
 results
 allure-results
 allure-report
+
+.env
