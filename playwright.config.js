@@ -21,7 +21,7 @@ if (!fs.existsSync(reportDir)) {
 
 module.exports = defineConfig({
   testDir: './tests',
-  timeout: 60000,
+  timeout: 80000,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,

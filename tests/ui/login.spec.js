@@ -7,7 +7,9 @@ const {
   verifyPostLoginUI,
   verifyInvalidUsernameError,
   loginWithInvalidPassword,
-  verifyInvalidPasswordError
+  verifyInvalidPasswordError,
+  loginWithoutPassword,
+  verifyEmptyPasswordError,
 } = require('../../bdd/sharedSteps');
 
 // login with valid 
@@ -55,5 +57,22 @@ test('[smoke] User logs into COI with invalid password', async ({ page }) => {
 
   await Then('the error should be visible', async () => {
     await verifyInvalidPasswordError(page);
+  });
+});
+
+//
+//Login without password
+test('[smoke] User logs into COI without password', async ({ page }) => {
+  await Given('the user is on the login page', async () => {
+    //await page.pause();
+    await navigateToLogin(page);
+  });
+
+  await When('the user logs in without password', async () => {
+    await loginWithoutPassword(page);
+  });
+
+  await Then('the error should be visible', async () => {
+    await verifyEmptyPasswordError(page);
   });
 });

@@ -43,22 +43,6 @@ async function loginWithInvalidUsername(page) {
       'This username may be incorrect. Make sure you typed it correctly. Otherwise, contact your admin.'
     )
   ).toBeVisible();
-
-  // await test.step('Fill in password and click Sign in', async () => {
-  //   await page.getByPlaceholder('Password').fill(process.env.COI_PASSWORD);
-  //   await page.getByRole('button', { name: 'Sign in' }).click();
-  // });
-
-  // await test.step('Handle "Don’t show this again" and click Yes', async () => {
-  //   await page.getByLabel("Don't show this again").check();
-  //   await page.getByRole('button', { name: 'Yes' }).click();
-  // });
-
-  // await test.step('Wait for dashboard to load and click Login', async () => {
-  //   await page.waitForTimeout(10000);
-  //   await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
-  //   await page.getByRole('button', { name: 'Login' }).click();
-  // });
 }
 
 //Verify with invalid password
@@ -73,22 +57,18 @@ async function loginWithInvalidPassword(page) {
     await page.getByPlaceholder('Password').fill(process.env.COI_INVALID_PASSWORD);
     await page.getByRole('button', { name: 'Sign in' }).click();
   });
-  // await expect(
-  //   page.getByText(
-  //     'This username may be incorrect. Make sure you typed it correctly. Otherwise, contact your admin.'
-  //   )
-  // ).toBeVisible();
+}
 
-  // await test.step('Handle "Don’t show this again" and click Yes', async () => {
-  //   await page.getByLabel("Don't show this again").check();
-  //   await page.getByRole('button', { name: 'Yes' }).click();
-  // });
+async function loginWithoutPassword(page) {
+  await test.step('Fill in username and click Next', async () => {
+    console.log('Loaded USERNAME:', process.env.USERNAME);
+    await page.getByPlaceholder('Email, phone, or Skype').fill(process.env.COI_USERNAME);
+    await page.getByRole('button', { name: 'Next' }).click();
+  });
 
-  // await test.step('Wait for dashboard to load and click Login', async () => {
-  //   await page.waitForTimeout(10000);
-  //   await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
-  //   await page.getByRole('button', { name: 'Login' }).click();
-  // });
+  await test.step('Click Sign in without entering password', async () => {
+    await page.getByRole('button', { name: 'Sign in' }).click();
+  });
 }
 
 async function verifyPostLoginUI(page) {
@@ -109,20 +89,30 @@ async function verifyInvalidUsernameError(page) {
   });
 }
 
+const ERROR_MESSAGE = "Your account or password is incorrect. If you don't remember your password, reset it now.";
+
 async function verifyInvalidPasswordError(page) {
+  await test.step('Verify error message without password', async () => {
+    const errorMessage = await page.locator('text=' + ERROR_MESSAGE); 
+
+    await expect(errorMessage).toBeVisible();
+  });
+}
+async function verifyEmptyPasswordError(page) {
   await test.step('Verify login error message', async () => {
     await expect(
-      page.getByText("Your account or password is incorrect. If you don't remember your password, reset it now.")
+      page.getByText("Please enter your password.")
     ).toBeVisible();
   });
 }
+
 
 async function verifyProjectsLandingPage(page) {
   await test.step('Verify top menu options', async () => {
     await page.getByRole('link', { name: 'Certificate of Insurance (COI)' }).click();
     await page.getByRole('heading', { name: 'Recent Purchase Orders' }).click();
-    await expect(page.getByRole('button', { name: 'Leena Kate' })).toBeVisible();
-    await page.getByRole('button', { name: 'Leena Kate'}).click();
+    await expect(page.getByRole('button', { name: 'breddy' })).toBeVisible();
+    await page.getByRole('button', { name: 'breddy'}).click();
     await expect(page.getByRole('img').nth(1)).toBeVisible();
   });
 
@@ -221,7 +211,9 @@ module.exports = {
   loginWithInvalidUsername,
   loginWithInvalidPassword,
   verifyInvalidUsernameError,
-  verifyInvalidPasswordError 
+  verifyInvalidPasswordError, 
+  loginWithoutPassword,
+  verifyEmptyPasswordError
 };
 
 
