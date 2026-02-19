@@ -1,7 +1,7 @@
 
 import { expect } from '@playwright/test';
 
-class LoginPage {
+export default class LoginPage {
   constructor(page) {
     this.page = page;
 
@@ -18,7 +18,7 @@ class LoginPage {
   }
 
   async assertNavigateToLogin() {
-    await this.page.goto(process.env.DEV_URL);
+    await this.page.goto(process.env.Test_URL);
     await expect(this.page.getByText('Sign in', { exact: true })).toBeVisible();
   }
   async assertEmailTextbox() {
@@ -47,4 +47,3 @@ class LoginPage {
   }
 }
 
-export default LoginPage;

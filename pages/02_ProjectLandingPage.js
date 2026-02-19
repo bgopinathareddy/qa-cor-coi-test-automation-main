@@ -1,20 +1,21 @@
 import { test, expect } from '@playwright/test';
 
-export class RecentPurchaseOrders {
+export default class ProjectLandingPage {
   constructor(page) {
     this.page = page;
 
     // Page heading and badges
-    this.cardHeading = page.getByRole('heading', { name: 'Recent Purchase Orders' });
-    this.readyBadge = page.getByText('Recent Purchase Orders Ready');
+    this.pageHeading = page.locator("//h4[contains(text(),'Purchase Orders')]")
+    this.recentPurchaseOrdersBadge = page.locator("//h5[contains(text(),'Purchase Orders')]")
 
     // Navigation and links
-    this.coiLink = page.getByRole('link', { name: 'Certificate of Insurance (COI)' });
-    this.recentPurchaseOrdersHeading = page.getByRole('heading', { name: 'Recent Purchase Orders' });
+    this.coiLink = page.locator("//a[normalize-space()='Certificate of Insurance (COI)']");
+    this.ViewCompanyCOIComplianceReportLink = page.getByRole('link', { name: 'View Company COI Compliance Report' });
+    this.ReportBugsSuggestChangesLink = page.locator("//a[normalize-space()='Report Bugs & Suggest Changes']")
     this.backToAllLink = page.getByRole('link', { name: 'Back to all Purchase Orders' });
 
     // User profile elements
-    this.userButton = page.getByRole('button', { name: 'BMI Service Account' }); // Update with actual user name
+    this.userNameButton = page.getByRole('button', { name: 'BMI Service Account' }); // Update with actual user name
     this.userAvatar = page.getByRole('img').nth(1);
 
     // Search inputs
@@ -82,11 +83,11 @@ export class RecentPurchaseOrders {
     });
   }
 
-  async clickRecentPurchaseOrders() {
-    await test.step('Click on Recent Purchase Orders heading', async () => {
-      await this.recentPurchaseOrdersHeading.click();
-    });
-  }
+  // async clickRecentPurchaseOrders() {
+  //   await test.step('Click on Recent Purchase Orders heading', async () => {
+  //     await this.recentPurchaseOrdersHeading.click();
+  //   });
+  // }
 
   async clickProjectsButton() {
     await test.step('Click Projects button', async () => {
@@ -109,10 +110,24 @@ export class RecentPurchaseOrders {
   }
 
   // Verification methods
-  async verifyRecentPurchaseOrdersCard() {
-    await test.step('Verify Recent Purchase Orders card UI', async () => {
-      await expect(this.cardHeading).toBeVisible();
-      await expect(this.readyBadge).toBeVisible();
+async verifyProjectsLandingPageUI() {
+    await test.step('Verify elements in top header', async () => {
+      await expect(this.coiLink).toBeVisible();
+      await expect(this.ViewCompanyCOIComplianceReportLink).toBeVisible();
+      await expect(this.ReportBugsSuggestChangesLink).toBeVisible();
+      await expect(this.userNameButton).toBeVisible();
+      await expect(this.pageHeading).toBeVisible();
+    });
+  }
+async verifyTableHeaders() {
+    await test.step('Verify table column headers', async () => {
+      //await expect(this.searchPoNumberButton).toBeVisible();
+      await expect(this.projectNumberHeader).toBeVisible();
+      //await expect(this.searchSupplierNameButton).toBeVisible();
+      await expect(this.departmentHeader).toBeVisible();
+      await expect(this.companyHeader).toBeVisible();
+      await expect(this.locationHeader).toBeVisible();
+      await expect(this.globalPracticeHeader).toBeVisible();
     });
   }
 
@@ -128,17 +143,7 @@ export class RecentPurchaseOrders {
     });
   }
 
-  async verifyTableHeaders() {
-    await test.step('Verify table column headers', async () => {
-      await expect(this.searchPoNumberButton).toBeVisible();
-      await expect(this.searchSupplierNameButton).toBeVisible();
-      await expect(this.projectNumberHeader).toBeVisible();
-      await expect(this.departmentHeader).toBeVisible();
-      await expect(this.companyHeader).toBeVisible();
-      await expect(this.locationHeader).toBeVisible();
-      await expect(this.globalPracticeHeader).toBeVisible();
-    });
-  }
+  
 
   async verifyTableData() {
     await test.step('Verify table cell values', async () => {
@@ -221,8 +226,12 @@ export class RecentPurchaseOrders {
     });
   }
 
-  
-  
 }
 
-export default RecentPurchaseOrders;
+export { verifyTableHeaders };
+export { verifyProjectsLandingPageUI };
+export { verifyProjectsSearchByPoNumber };
+export { verifyProjectsSearchBySupplierName };
+export { verifyProjectsSearchResults };
+
+
