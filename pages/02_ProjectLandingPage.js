@@ -1,0 +1,228 @@
+import { test, expect } from '@playwright/test';
+
+export class RecentPurchaseOrders {
+  constructor(page) {
+    this.page = page;
+
+    // Page heading and badges
+    this.cardHeading = page.getByRole('heading', { name: 'Recent Purchase Orders' });
+    this.readyBadge = page.getByText('Recent Purchase Orders Ready');
+
+    // Navigation and links
+    this.coiLink = page.getByRole('link', { name: 'Certificate of Insurance (COI)' });
+    this.recentPurchaseOrdersHeading = page.getByRole('heading', { name: 'Recent Purchase Orders' });
+    this.backToAllLink = page.getByRole('link', { name: 'Back to all Purchase Orders' });
+
+    // User profile elements
+    this.userButton = page.getByRole('button', { name: 'BMI Service Account' }); // Update with actual user name
+    this.userAvatar = page.getByRole('img').nth(1);
+
+    // Search inputs
+    this.searchPoNumberInput = page.getByPlaceholder('Search PO Number');
+    this.searchSupplierNameInput = page.getByPlaceholder('Search Supplier Name');
+
+    // Table headers
+    this.projectNumberHeader = page.getByText('Project Number', { exact: true });
+    this.departmentHeader = page.getByText('Department');
+    this.companyHeader = page.getByText('Company');
+    this.locationHeader = page.getByText('Location');
+    this.globalPracticeHeader = page.getByText('Global Practice');
+
+    // Table data (example values - these may vary)
+    this.projectNumberCell = page.getByRole('cell', { name: '112818' });
+    this.departmentCell = page.getByRole('cell', { name: 'Architecture' });
+    this.companyCell = page.getByRole('cell', { name: 'BMC' });
+    this.locationCell = page.getByRole('cell', { name: 'KCM' });
+    this.globalPracticeCell = page.getByRole('cell', { name: 'GFS' });
+
+    // Action buttons
+    this.selectButton = page.getByRole('row', { name: '112818 Architecture BMC KCM GFS Select' }).getByRole('button');
+    this.projectsButton = page.getByRole('button', { name: 'Projects' });
+
+    // Purchase Order links
+    this.firstOpenLink = page.getByRole('link', { name: /Open$/ });
+    this.specificPoLink = page.getByRole('link', { name: 'Ready For Review PO Number 170600 Project Number: 112818 Supplier: LOCKTON Open' });
+
+    // Purchase Order Details page elements
+    this.poDetailsSteps = page.getByText('1 PO Details 2 Upload documents & select contacts 3 Review AI Results');
+    this.poDetailsStep1 = page.getByText('1 PO Details');
+    this.poDetailsStep2 = page.getByText('2 Upload documents & select');
+    this.poDetailsStep3 = page.getByText('3 Review AI Results');
+    this.poDetailsHeading = page.getByRole('heading', { name: 'Details for 170600 (LOCKTON)' });
+    this.uploadCertificateButton = page.getByRole('button', { name: /Upload new certificate/i });
+    this.coiHistoryHeading = page.getByRole('heading', { name: 'COI History and Status' });
+
+    // Table headers in PO details
+    this.lastModifiedCell = page.getByRole('cell', { name: 'Last Modified' });
+    this.createdCell = page.getByRole('cell', { name: 'Created' });
+    this.statusCell = page.getByRole('cell', { name: 'Status' });
+    this.actionCell = page.getByRole('cell', { name: 'Action' });
+
+    // Breadcrumbs
+    this.breadcrumbs = page.locator('.breadcrumbs');
+    this.purchaseOrdersBreadcrumb = page.getByRole('listitem').filter({ hasText: 'Purchase Orders' });
+
+    // Pagination
+    this.rowsPerPageText = page.getByText('Rows per page:');
+    this.rowsPerPageInput = page.getByRole('spinbutton', { name: 'Rows per page:' });
+    this.pageIndicator = page.getByText('Page 1 of');
+
+    // Search buttons
+    this.searchPoNumberButton = page.getByRole('button', { name: 'Search PO Number' });
+    this.searchSupplierNameButton = page.getByRole('button', { name: 'Search Supplier Name' });
+
+    // Points of contact section
+    this.assignContactsText = page.getByText('Assign Points of Contact Update or assign additional contacts. All assignees');
+  }
+
+  // Navigation methods
+  async navigateToCOI() {
+    await test.step('Navigate to Certificate of Insurance (COI)', async () => {
+      await this.coiLink.click();
+    });
+  }
+
+  async clickRecentPurchaseOrders() {
+    await test.step('Click on Recent Purchase Orders heading', async () => {
+      await this.recentPurchaseOrdersHeading.click();
+    });
+  }
+
+  async clickProjectsButton() {
+    await test.step('Click Projects button', async () => {
+      await this.projectsButton.click();
+    });
+  }
+
+  // User profile methods
+  async openUserProfile() {
+    await test.step('Open user profile menu', async () => {
+      await expect(this.userButton).toBeVisible();
+      await this.userButton.click();
+    });
+  }
+
+  async closeUserProfileOverlay() {
+    await test.step('Close user profile overlay', async () => {
+      await this.page.locator('body').press('Escape');
+    });
+  }
+
+  // Verification methods
+  async verifyRecentPurchaseOrdersCard() {
+    await test.step('Verify Recent Purchase Orders card UI', async () => {
+      await expect(this.cardHeading).toBeVisible();
+      await expect(this.readyBadge).toBeVisible();
+    });
+  }
+
+  async verifyRecentPurchaseOrdersPage() {
+    await test.step('Verify Recent Purchase Orders page elements', async () => {
+      await expect(this.cardHeading).toBeVisible();
+      await expect(this.readyBadge).toBeVisible();
+      await expect(this.breadcrumbs).toBeVisible();
+      await expect(this.projectsButton).toBeVisible();
+      await expect(this.purchaseOrdersBreadcrumb).toBeVisible();
+      await expect(this.searchPoNumberInput).toBeVisible();
+      await expect(this.searchSupplierNameInput).toBeVisible();
+    });
+  }
+
+  async verifyTableHeaders() {
+    await test.step('Verify table column headers', async () => {
+      await expect(this.searchPoNumberButton).toBeVisible();
+      await expect(this.searchSupplierNameButton).toBeVisible();
+      await expect(this.projectNumberHeader).toBeVisible();
+      await expect(this.departmentHeader).toBeVisible();
+      await expect(this.companyHeader).toBeVisible();
+      await expect(this.locationHeader).toBeVisible();
+      await expect(this.globalPracticeHeader).toBeVisible();
+    });
+  }
+
+  async verifyTableData() {
+    await test.step('Verify table cell values', async () => {
+      await expect(this.projectNumberCell).toBeVisible();
+      await expect(this.departmentCell.first()).toBeVisible();
+      await expect(this.companyCell.first()).toBeVisible();
+      await expect(this.locationCell.first()).toBeVisible();
+      await expect(this.globalPracticeCell.first()).toBeVisible();
+    });
+  }
+
+  async verifySelectButton() {
+    await test.step('Verify Select action button is visible', async () => {
+      await expect(this.selectButton).toBeVisible();
+    });
+  }
+
+  async verifyPagination() {
+    await test.step('Verify pagination elements', async () => {
+      await expect(this.rowsPerPageText).toBeVisible();
+      await expect(this.rowsPerPageInput).toHaveValue('20');
+      await expect(this.pageIndicator).toBeVisible();
+    });
+  }
+
+  // Purchase Order interaction methods
+  async openRecentPurchaseOrder() {
+    await test.step('Open a Recent Purchase Order', async () => {
+      await expect(this.firstOpenLink.first()).toBeVisible();
+      await this.firstOpenLink.first().click();
+    });
+  }
+
+  async openSpecificPurchaseOrder() {
+    await test.step('Open specific Purchase Order', async () => {
+      await expect(this.specificPoLink).toBeVisible();
+      await this.specificPoLink.click();
+    });
+  }
+
+  // Purchase Order Details page methods
+  async verifyPurchaseOrderDetailsPage() {
+    await test.step('Validate Purchase Order Details page', async () => {
+      await expect(this.backToAllLink).toBeVisible();
+      await expect(this.poDetailsSteps).toBeVisible();
+      await expect(this.poDetailsStep1).toBeVisible();
+      await expect(this.poDetailsStep2).toBeVisible();
+      await expect(this.poDetailsStep3).toBeVisible();
+      await expect(this.uploadCertificateButton).toBeVisible();
+      await expect(this.coiHistoryHeading).toBeVisible();
+      await expect(this.lastModifiedCell).toBeVisible();
+      await expect(this.createdCell).toBeVisible();
+      await expect(this.statusCell).toBeVisible();
+      await expect(this.actionCell).toBeVisible();
+    });
+  }
+
+  async clickPoDetailsHeading() {
+    await test.step('Click PO Details heading', async () => {
+      await this.poDetailsHeading.click();
+    });
+  }
+
+  async clickAssignContacts() {
+    await test.step('Click Assign Points of Contact section', async () => {
+      await this.assignContactsText.click();
+    });
+  }
+
+  // Search methods
+  async searchByPoNumber(poNumber) {
+    await test.step('Search by PO Number', async () => {
+      await this.searchPoNumberInput.fill(poNumber);
+    });
+  }
+
+  async searchBySupplierName(supplierName) {
+    await test.step('Search by Supplier Name', async () => {
+      await this.searchSupplierNameInput.fill(supplierName);
+    });
+  }
+
+  
+  
+}
+
+export default RecentPurchaseOrders;

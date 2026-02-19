@@ -18,7 +18,7 @@ class LoginPage {
   }
 
   async assertNavigateToLogin() {
-    await this.page.goto(process.env.TEST_URL);
+    await this.page.goto(process.env.DEV_URL);
     await expect(this.page.getByText('Sign in', { exact: true })).toBeVisible();
   }
   async assertEmailTextbox() {

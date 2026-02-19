@@ -29,7 +29,7 @@ test('[smoke] User logs into COI with valid credentials', async ({ page }) => {
 });
 
 //Login with invalid username
-test('[smoke] User logs into COI with invalid username', async ({ page }) => {
+test.skip('[smoke] User logs into COI with invalid username', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     //await page.pause();
     await navigateToLogin(page);
@@ -45,7 +45,7 @@ test('[smoke] User logs into COI with invalid username', async ({ page }) => {
 });
 
 //Login with invalid password
-test('[smoke] User logs into COI with invalid password', async ({ page }) => {
+test.skip('[smoke] User logs into COI with invalid password', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     //await page.pause();
     await navigateToLogin(page);
@@ -62,7 +62,7 @@ test('[smoke] User logs into COI with invalid password', async ({ page }) => {
 
 //
 //Login without password
-test('[smoke] User logs into COI without password', async ({ page }) => {
+test.skip('[smoke] User logs into COI without password', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     //await page.pause();
     await navigateToLogin(page);

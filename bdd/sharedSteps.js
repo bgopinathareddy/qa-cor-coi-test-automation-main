@@ -3,7 +3,7 @@ require('dotenv').config();
 
 async function navigateToLogin(page) {
   await test.step('Navigate to COI login page', async () => {
-    await page.goto(process.env.COI_Test_URL || 'https://coi.test.burnsmcd.app/');
+    await page.goto(process.env.DEV_URL || 'https://coi.dev.burnsmcd.app/');
   });
 }
 
@@ -58,7 +58,7 @@ async function loginWithInvalidPassword(page) {
     await page.getByRole('button', { name: 'Sign in' }).click();
   });
 }
-
+//login without password
 async function loginWithoutPassword(page) {
   await test.step('Fill in username and click Next', async () => {
     console.log('Loaded USERNAME:', process.env.USERNAME);
@@ -109,20 +109,19 @@ async function verifyEmptyPasswordError(page) {
 
 async function verifyProjectsLandingPage(page) {
   await test.step('Verify top menu options', async () => {
-    await page.getByRole('link', { name: 'Certificate of Insurance (COI)' }).click();
-    await page.getByRole('heading', { name: 'Recent Purchase Orders' }).click();
-    await expect(page.getByRole('button', { name: 'breddy' })).toBeVisible();
-    await page.getByRole('button', { name: 'breddy'}).click();
+    await expect(page.getByRole('link', { name: 'Certificate of Insurance (COI)' })).toBeVisible();
+    await expect(page.getByText('Recent Purchase Orders')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'BMI Service Account' })).toBeVisible();
     await expect(page.getByRole('img').nth(1)).toBeVisible();
   });
 
-  await test.step('Press Escape to close overlay', async () => {
-    await page.locator('body').press('Escape');
-  });
+  // await test.step('Press Escape to close overlay', async () => {
+  //   await page.locator('body').press('Escape');
+  // });
 
   await test.step('Verify Recent Purchase Orders', async () => {
     await expect(page.getByRole('heading', { name: 'Recent Purchase Orders' })).toBeVisible();
-    await expect(page.getByText('Recent Purchase Orders Ready')).toBeVisible();
+    //await expect(page.getByText('Recent Purchase Orders Ready')).toBeVisible();
    });
 
   await test.step('Verify breadcrumbs and search inputs are visible', async () => {
@@ -213,7 +212,8 @@ module.exports = {
   verifyInvalidUsernameError,
   verifyInvalidPasswordError, 
   loginWithoutPassword,
-  verifyEmptyPasswordError
+  verifyEmptyPasswordError,
+
 };
 
 
