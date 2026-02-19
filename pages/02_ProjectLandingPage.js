@@ -23,11 +23,11 @@ export default class ProjectLandingPage {
     this.searchSupplierNameInput = page.getByPlaceholder('Search Supplier Name');
 
     // Table headers
-    this.projectNumberHeader = page.getByText('Project Number', { exact: true });
-    this.departmentHeader = page.getByText('Department');
-    this.companyHeader = page.getByText('Company');
-    this.locationHeader = page.getByText('Location');
-    this.globalPracticeHeader = page.getByText('Global Practice');
+    this.projectNumberHeader = page.locator("//span[contains(text(), 'Project Number')]");
+    this.departmentHeader = page.locator("//span[contains(text(), 'Department')]");
+    this.companyHeader = page.locator("//span[contains(text(), 'Company')]");
+    this.locationHeader = page.locator("//span[contains(text(), 'Location')]");
+    this.globalPracticeHeader = page.locator("//span[contains(text(), 'Global Practice')]");
 
     // Table data (example values - these may vary)
     this.projectNumberCell = page.getByRole('cell', { name: '112818' });
@@ -109,39 +109,7 @@ export default class ProjectLandingPage {
     });
   }
 
-  // Verification methods
-async verifyProjectsLandingPageUI() {
-    await test.step('Verify elements in top header', async () => {
-      await expect(this.coiLink).toBeVisible();
-      await expect(this.ViewCompanyCOIComplianceReportLink).toBeVisible();
-      await expect(this.ReportBugsSuggestChangesLink).toBeVisible();
-      await expect(this.userNameButton).toBeVisible();
-      await expect(this.pageHeading).toBeVisible();
-    });
-  }
-async verifyTableHeaders() {
-    await test.step('Verify table column headers', async () => {
-      //await expect(this.searchPoNumberButton).toBeVisible();
-      await expect(this.projectNumberHeader).toBeVisible();
-      //await expect(this.searchSupplierNameButton).toBeVisible();
-      await expect(this.departmentHeader).toBeVisible();
-      await expect(this.companyHeader).toBeVisible();
-      await expect(this.locationHeader).toBeVisible();
-      await expect(this.globalPracticeHeader).toBeVisible();
-    });
-  }
-
-  async verifyRecentPurchaseOrdersPage() {
-    await test.step('Verify Recent Purchase Orders page elements', async () => {
-      await expect(this.cardHeading).toBeVisible();
-      await expect(this.readyBadge).toBeVisible();
-      await expect(this.breadcrumbs).toBeVisible();
-      await expect(this.projectsButton).toBeVisible();
-      await expect(this.purchaseOrdersBreadcrumb).toBeVisible();
-      await expect(this.searchPoNumberInput).toBeVisible();
-      await expect(this.searchSupplierNameInput).toBeVisible();
-    });
-  }
+  //need to check
 
   
 
@@ -228,10 +196,44 @@ async verifyTableHeaders() {
 
 }
 
+// Verification methods
+async function verifyProjectsLandingPageUI() {
+    await test.step('Verify elements in top header', async () => {
+      await expect(this.coiLink).toBeVisible();
+      await expect(this.ViewCompanyCOIComplianceReportLink).toBeVisible();
+      await expect(this.ReportBugsSuggestChangesLink).toBeVisible();
+      await expect(this.userNameButton).toBeVisible();
+      await expect(this.pageHeading).toBeVisible();
+    });
+  }
+async function verifyTableHeaders() {
+    await test.step('Verify table column headers', async () => {
+      //await expect(this.searchPoNumberButton).toBeVisible();
+      await expect(this.projectNumberHeader).toBeVisible();
+      //await expect(this.searchSupplierNameButton).toBeVisible();
+      await expect(this.departmentHeader).toBeVisible();
+      await expect(this.companyHeader).toBeVisible();
+      await expect(this.locationHeader).toBeVisible();
+      await expect(this.globalPracticeHeader).toBeVisible();
+    });
+  }
+
+  async function verifyRecentPurchaseOrdersPage() {
+    await test.step('Verify Recent Purchase Orders page elements', async () => {
+      await expect(this.cardHeading).toBeVisible();
+      await expect(this.readyBadge).toBeVisible();
+      await expect(this.breadcrumbs).toBeVisible();
+      await expect(this.projectsButton).toBeVisible();
+      await expect(this.purchaseOrdersBreadcrumb).toBeVisible();
+      await expect(this.searchPoNumberInput).toBeVisible();
+      await expect(this.searchSupplierNameInput).toBeVisible();
+    });
+  }
+
 export { verifyTableHeaders };
 export { verifyProjectsLandingPageUI };
-export { verifyProjectsSearchByPoNumber };
-export { verifyProjectsSearchBySupplierName };
-export { verifyProjectsSearchResults };
+//export { verifyProjectsSearchByPoNumber };
+//export { verifyProjectsSearchBySupplierName };
+//export { verifyProjectsSearchResults };
 
 
