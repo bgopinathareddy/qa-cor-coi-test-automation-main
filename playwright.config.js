@@ -1,7 +1,8 @@
-const { defineConfig, devices } = require('@playwright/test');
-require('dotenv').config();
-const path = require('path');
-const fs = require('fs');
+import { defineConfig, devices } from '@playwright/test';
+import dotenv from 'dotenv';
+import path from 'path';
+import fs from 'fs';
+dotenv.config();
 const date = new Date();
 const dateString = new Date().toISOString().split('T')[0];
 const reportDir = path.join('reports', dateString);
@@ -19,7 +20,7 @@ if (!fs.existsSync(reportDir)) {
 // const TEAMS_WEBHOOK_URL = 'https://burnsmcd.webhook.office.com/webhookb2/...';
 
 
-module.exports = defineConfig({
+export default defineConfig({
   testDir: './tests',
   timeout: 100 * 1000,
   expect: { timeout: 30000 },

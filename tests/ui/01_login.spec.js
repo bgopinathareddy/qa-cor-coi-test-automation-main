@@ -1,6 +1,6 @@
-const { test, expect, chromium } = require('@playwright/test');
-const { Given, When, Then } = require('../../bdd/steps');
-const {
+import { test, expect, chromium } from '@playwright/test';
+import { Given, When, Then } from '../../bdd/steps';
+import {
   navigateToLogin,
   loginWithValidCredentials,
   loginWithInvalidUsername,
@@ -10,7 +10,7 @@ const {
   verifyInvalidPasswordError,
   loginWithoutPassword,
   verifyEmptyPasswordError,
-} = require('../../bdd/sharedSteps');
+} from '../../bdd/sharedSteps.js';
 
 // login with valid 
 test('[smoke] User logs into COI with valid credentials', async ({ page }) => {

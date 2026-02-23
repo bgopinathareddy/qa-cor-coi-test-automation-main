@@ -1,6 +1,7 @@
 {
   "name": "qa-playwright-bdd-kit",
   "version": "1.0.0",
+  "type": "module",
   "description": "QA Playwright BDD Kit is a pre-configured, scalable test automation starter framework built on Playwright with BDD-style structure. It comes with essential configurations, reusable step definitions, sample test cases, and integrated GitHub Actions workflows — allowing QA teams to quickly launch end-to-end, API, accessibility, and visual testing for new projects with minimal setup. Allure and HTML reporting are included out-of-the-box, along with support for multi-browser and mobile testing.",
   "main": "index.js",
   "scripts": {

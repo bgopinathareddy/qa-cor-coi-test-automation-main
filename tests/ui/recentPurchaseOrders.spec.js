@@ -1,7 +1,7 @@
 import { test } from '@playwright/test';
 import { Given, When, Then } from '../../bdd/steps.js';
-import { RecentPurchaseOrders } from '../../pages/RecentPurchaseOrders.js';
-
+import {navigateToLogin,loginWithValidCredentials,TopMenuBarOptionsAndPageHeader, verifyRecentPurchaseOrdersUI,VerifyProjectsTableHeaders,VerifySearchprojectOrdersWithProjectNumber,VerifySearchprojectOrdersWithSupplierName,VerifySearchprojectOrdersResultsTableHeaders
+ } from '../../bdd/sharedSteps.js';
 
 test('[smoke] User logs into COI with valid credentials', async ({ page }) => {
   await Given('the user is on the login page', async () => {

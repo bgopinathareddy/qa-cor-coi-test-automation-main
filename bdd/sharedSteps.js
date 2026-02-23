@@ -1,10 +1,10 @@
 const { test, expect } = require('@playwright/test');
-require('dotenv').config();
-import LoginPage from '../pages/01_LoginPage';
+require('dotenv').config();import LoginPage from '../pages/01_LoginPage';
 import ProjectLandingPage from '../pages/02_ProjectLandingPage';
 
+//Login page methods
 async function navigateToLogin(page) {
-  await test.step('Navigate to COI login page', async () => {
+  await test.step('Navigate to login page', async () => {
     await page.goto(process.env.Test_URL || 'https://coi.test.burnsmcd.app/');
   });
 }
@@ -108,131 +108,78 @@ async function verifyEmptyPasswordError(page) {
   });
 }
 
-
-async function verifyProjectsLandingPageUI(page) {
+//Project landing page methods
+async function verifyTopMenuBarOptionsAndPageHeader(page) {
   const landingPage = new ProjectLandingPage(page);
-  await test.step('Verify top menu options and page header', async () => {
-    //top menu options
-    await page.waitForLoadState('load');
-    await expect(landingPage.coiLink).toBeVisible();
-    await expect(landingPage.userNameButton).toBeVisible();
-    await expect(landingPage.ViewCompanyCOIComplianceReportLink).toBeVisible();
-    await expect(landingPage.ReportBugsSuggestChangesLink).toBeVisible();
-    await expect(landingPage.userAvatar).toBeVisible();
-    await expect(landingPage.pageHeading).toBeVisible();
+  await test.step('Verify top menu bar options and page header', async () => {
+    await page.waitForTimeout(10000);
+    await landingPage.topMenuBarAndPageHeader();
   });
-  
-    //page heading and badges
-    //await expect(landingPage.recentPurchaseOrdersBadge).toBeVisible();
-  //Projects table headers and search inputs
-  async function verifyProjectsTableHeaders(page) {
-    await test.step('Verify projects table headers are visible', async () => {
-    const landingPage = new ProjectLandingPage(page);
-    await expect(landingPage.recentPurchaseOrdersBadge).toBeVisible();
-    await expect(landingPage.projectsButton).toBeVisible();
-    await expect(landingPage.purchaseOrdersBreadcrumb).toBeVisible();
-    await expect(landingPage.projectNumberHeader).toBeVisible();
-    await expect(landingPage.departmentHeader).toBeVisible();
-    await expect(landingPage.companyHeader).toBeVisible();
-    await expect(landingPage.locationHeader).toBeVisible();
-    await expect(landingPage.globalPracticeHeader).toBeVisible();
-    await expect(landingPage.searchPoNumberInput).toBeVisible();
-    await expect(landingPage.searchSupplierNameInput).toBeVisible();
-    //pagination
-    await expect(landingPage.rowsPerPageText).toBeVisible();
-    await expect(landingPage.rowsPerPageDropdown).toBeVisible();
-    await expect(landingPage.pageInfo).toBeVisible();
+}
+async function verifyRecentPurchaseOrdersUI(page) {
+  const landingPage = new ProjectLandingPage(page);
+  await test.step('Verify Recent purchase orders UI elements', async () => {
+    await page.waitForTimeout(10000);
+    await landingPage.verifyRecentPurchaseOrdersPage();
   });
+}
   
+async function VerifyProjectsTableHeaders(page) {
+  const landingPage = new ProjectLandingPage(page);
+  await test.step('Verify projects table headers', async () => {
+    await page.waitForTimeout(10000);
+    await landingPage.verifyProjectsTableColumnHeaders()
+  });
 }
 
-  // await test.step('Verify Recent Purchase Orders', async () => {
-  //   await expect(page.getByRole('heading', { name: 'Recent Purchase Orders' })).toBeVisible();
-  //   //await expect(page.getByText('Recent Purchase Orders Ready')).toBeVisible();
-  //  });
-
-  // await test.step('Verify breadcrumbs and search inputs are visible', async () => {
-  //   await expect(page.locator('.breadcrumbs')).toBeVisible();
-  //   await expect(page.getByRole('button', { name: 'Projects' })).toBeVisible();
-  //   await expect(page.getByRole('listitem').filter({ hasText: 'Purchase Orders' })).toBeVisible();
-  
-  // });
-
-  // await test.step('Verify "Projects" button is visible', async () => {
-  //   await expect(page.getByRole('button', { name: 'Projects' })).toBeVisible();
-  //   await page.getByRole('button', { name: 'Projects' }).click();
-  // });
-
-  // 
-
-  // await test.step('Verify project cell values', async () => {
-  //   await expect(page.getByRole('cell', { name: '112818' })).toBeVisible();
-  //   await expect(page.getByRole('cell', { name: 'Architecture' }).first()).toBeVisible();
-  //   await expect(page.getByRole('cell', { name: 'BMC' }).first()).toBeVisible();
-  //   await expect(page.getByRole('cell', { name: 'KCM' }).first()).toBeVisible();
-  //   await expect(page.getByRole('cell', { name: 'GFS' }).first()).toBeVisible();
-  // });
-
-  // await test.step('Verify "Select" action button is visible', async () => {
-  //   await expect(page.getByRole('row', { name: '112818 Architecture BMC KCM GFS Select' }).getByRole('button')).toBeVisible();
-  // });
-
-  // await test.step('Verify Pagination on Project Landing page', async () => {
-  //   await page.pause();
-  //   await expect(page.getByText('Rows per page:')).toBeVisible();
-  //   await expect(page.getByRole('spinbutton', { name: 'Rows per page:' })).toHaveValue('20');
-  //   await expect(page.getByText('Page 1 of')).toBeVisible();
-  //   await expect(page.getByText('Rows per page: Page 1 of')).toBeVisible();
-  //  });
-
-//}
-
- async function verifyProjects(page) {
-    await test.step('Verify key project column headers', async () => {
-    await expect(page.getByRole('button', { name: 'Search PO Number' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Search Supplier Name' })).toBeVisible();
-    await expect(page.getByText('Project Number', { exact: true })).toBeVisible();
-    await expect(page.getByText('Department')).toBeVisible();
-    await expect(page.getByText('Company')).toBeVisible();
-    await expect(page.getByText('Location')).toBeVisible();
-    await expect(page.getByText('Global Practice')).toBeVisible();
+async function VerifySearchprojectOrdersWithProjectNumber(page) {
+  const landingPage = new ProjectLandingPage(page);
+  await test.step('Verify search purchase orders with project number', async () => {
+    await page.waitForTimeout(10000);
+    await landingPage.searchByPoNumber()
   });
-
-  await test.step('Verify project cell values', async () => {
-    await expect(page.getByRole('cell', { name: '112818' })).toBeVisible();
-    await expect(page.getByRole('cell', { name: 'Architecture' }).first()).toBeVisible();
-    await expect(page.getByRole('cell', { name: 'BMC' }).first()).toBeVisible();
-    await expect(page.getByRole('cell', { name: 'KCM' }).first()).toBeVisible();
-    await expect(page.getByRole('cell', { name: 'GFS' }).first()).toBeVisible();
-  });
-
-  await test.step('Verify "Select" action button is visible', async () => {
-    await expect(page.getByRole('row', { name: '112818 Architecture BMC KCM GFS Select' }).getByRole('button')).toBeVisible();
-  });
-
-  await test.step('Verify Pagination on Project Landing page', async () => {
-    await page.pause();
-    await expect(page.getByText('Rows per page:')).toBeVisible();
-    await expect(page.getByRole('spinbutton', { name: 'Rows per page:' })).toHaveValue('20');
-    await expect(page.getByText('Page 1 of')).toBeVisible();
-    await expect(page.getByText('Rows per page: Page 1 of')).toBeVisible();
-   });
 }
+
+async function VerifySearchprojectOrdersWithSupplierName(page) {
+  const landingPage = new ProjectLandingPage(page);
+  await test.step('Verify search purchase orders with supplier name', async () => {
+    await page.waitForTimeout(10000);
+    await landingPage.searchBySupplierName()
+  });
+}
+async function VerifySearchprojectOrdersResultsTableHeaders(page) {
+  const landingPage = new ProjectLandingPage(page);
+  await test.step('Verify search results projects table headers', async () => {
+    await page.waitForTimeout(10000);
+    await landingPage.ProjectsOrdersSearchResultsTableHeaders()
+  });
+}
+   
+
 
 module.exports = {
   navigateToLogin,
   loginWithValidCredentials,
   verifyPostLoginUI,
-  verifyProjectsLandingPageUI,
-  verifyProjects,
   loginWithInvalidUsername,
   loginWithInvalidPassword,
   verifyInvalidUsernameError,
   verifyInvalidPasswordError, 
   loginWithoutPassword,
   verifyEmptyPasswordError,
+  //Project landing page methods
+  verifyTopMenuBarOptionsAndPageHeader,
+  verifyRecentPurchaseOrdersUI,
+  VerifyProjectsTableHeaders,
+  VerifySearchprojectOrdersWithProjectNumber,
+  VerifySearchprojectOrdersWithSupplierName,
+  VerifySearchprojectOrdersResultsTableHeaders
 
 };
+
+ 
+
+
 
 
 //POM
@@ -252,3 +199,4 @@ module.exports = {
 //   await page.getByText('Certificate of Insurance (COI)').isVisible();
 //   console.log('Login successful');
 // }
+
