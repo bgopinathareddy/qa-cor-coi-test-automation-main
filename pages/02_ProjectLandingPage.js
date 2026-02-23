@@ -17,6 +17,8 @@ export default class ProjectLandingPage {
     // User profile elements
     this.userNameButton = page.getByRole('button', { name: 'BMI Service Account' }); // Update with actual user name
     this.userAvatar = page.getByRole('img').nth(1);
+    // Dark mode toggle
+    this.darkModeToggle = page.getByTitle('Toggle Theme Switch')
 
     // Search inputs
     this.searchPoNumberInput = page.getByPlaceholder('Search PO Number');
@@ -39,6 +41,7 @@ export default class ProjectLandingPage {
     // Action buttons
     this.selectButton = page.getByRole('row', { name: '112818 Architecture BMC KCM GFS Select' }).getByRole('button');
     this.projectsButton = page.getByRole('button', { name: 'Projects' });
+    this.purchaseOrdersButton = page.getByRole('button', { name: 'Purchase Orders' });
 
     // Purchase Order links
     this.firstOpenLink = page.getByRole('link', { name: /Open$/ });
@@ -74,6 +77,18 @@ export default class ProjectLandingPage {
 
     // Points of contact section
     this.assignContactsText = page.getByText('Assign Points of Contact Update or assign additional contacts. All assignees');
+
+    //search results Purchase orders table column headers 
+    this.srtPONumberHeader = page.getByText('PO Number', { exact: true });
+    this.srttprojectNumberHeader = page.getByText('Project Number', { exact: true });
+    this.srtSupplierNameHeader = page.getByText('Supplier Name', { exact: true });
+    this.srtContractTypeHeader = page.getByText('Contract Type', { exact: true });
+    this.srtProjectManagerHeader = page.getByText('Project Manager', { exact: true });
+    this.srtPOStatusHeader = page.getByText('PO Status', { exact: true });
+    this.srtCOIExpirationDateHeader = page.getByText('COI Expiration Date', { exact: true });
+    this.srtLastCOICheckDateHeader = page.getByText('Last COI Check Date', { exact: true });
+    this.srtOpenButton = page.getByRole('button', { name: /Open/i }).nth(0);
+    this.srtOpenButtonText = page.getByText('Open', { exact: true });
   }
 
   // Navigation methods
@@ -113,15 +128,7 @@ export default class ProjectLandingPage {
 
   
 
-  async verifyTableData() {
-    await test.step('Verify table cell values', async () => {
-      await expect(this.projectNumberCell).toBeVisible();
-      await expect(this.departmentCell.first()).toBeVisible();
-      await expect(this.companyCell.first()).toBeVisible();
-      await expect(this.locationCell.first()).toBeVisible();
-      await expect(this.globalPracticeCell.first()).toBeVisible();
-    });
-  }
+  
 
   async verifySelectButton() {
     await test.step('Verify Select action button is visible', async () => {
@@ -181,44 +188,22 @@ export default class ProjectLandingPage {
     });
   }
 
-  // Search methods
-  async searchByPoNumber(poNumber) {
-    await test.step('Search by PO Number', async () => {
-      await this.searchPoNumberInput.fill(poNumber);
-    });
-  }
 
-  async searchBySupplierName(supplierName) {
-    await test.step('Search by Supplier Name', async () => {
-      await this.searchSupplierNameInput.fill(supplierName);
-    });
-  }
-
-}
 
 // Verification methods
-async function verifyProjectsLandingPageUI() {
-    await test.step('Verify elements in top header', async () => {
+async verifyTopMenuBarOptionsAndPageHeader() {
+    await test.step('Verify Recent Purchase Orders page elements', async () => {
       await expect(this.coiLink).toBeVisible();
+      await expect(this.userNameButton).toBeVisible();
+      await expect(this.userAvatar).toBeVisible();
       await expect(this.ViewCompanyCOIComplianceReportLink).toBeVisible();
       await expect(this.ReportBugsSuggestChangesLink).toBeVisible();
-      await expect(this.userNameButton).toBeVisible();
       await expect(this.pageHeading).toBeVisible();
-    });
-  }
-async function verifyTableHeaders() {
-    await test.step('Verify table column headers', async () => {
-      //await expect(this.searchPoNumberButton).toBeVisible();
-      await expect(this.projectNumberHeader).toBeVisible();
-      //await expect(this.searchSupplierNameButton).toBeVisible();
-      await expect(this.departmentHeader).toBeVisible();
-      await expect(this.companyHeader).toBeVisible();
-      await expect(this.locationHeader).toBeVisible();
-      await expect(this.globalPracticeHeader).toBeVisible();
+      await expect(this.darkModeToggle).toBeVisible();
     });
   }
 
-  async function verifyRecentPurchaseOrdersPage() {
+async verifyRecentPurchaseOrdersSection() {
     await test.step('Verify Recent Purchase Orders page elements', async () => {
       await expect(this.cardHeading).toBeVisible();
       await expect(this.readyBadge).toBeVisible();
@@ -230,10 +215,53 @@ async function verifyTableHeaders() {
     });
   }
 
-export { verifyTableHeaders };
-export { verifyProjectsLandingPageUI };
-//export { verifyProjectsSearchByPoNumber };
-//export { verifyProjectsSearchBySupplierName };
-//export { verifyProjectsSearchResults };
+async verifyProjectsTableColumnHeaders() {
+    await test.step('Verify projects table column headers', async () => {
+      //await expect(this.searchPoNumberButton).toBeVisible();
+      await expect(this.projectNumberHeader).toBeVisible();
+      //await expect(this.searchSupplierNameButton).toBeVisible();
+      await expect(this.departmentHeader).toBeVisible();
+      await expect(this.companyHeader).toBeVisible();
+      await expect(this.locationHeader).toBeVisible();
+      await expect(this.globalPracticeHeader).toBeVisible();
+    });
+  }
+  
+  async searchByPoNumber(poNumber) {
+    await test.step('Search by PO Number', async () => {
+      await expect(this.searchPoNumberInput).toBeVisible();
+      await this.searchPoNumberInput.fill(poNumber).press('Enter');
+    });
+  }
+  async searchBySupplierName(supplierName) {
+    await test.step('Search by Supplier Name', async () => {
+      await expect(this.searchSupplierNameInput).toBeVisible();
+      await this.searchSupplierNameInput.fill(supplierName).press('Enter');
+    });
+  }
+  async ProjectsOrdersSearchResultsTableHeaders() {
+    await test.step('Verify search results table header for Projects', async () => {
+      await expect(this.srtPONumberHeader).toBeVisible();
+      await expect(this.srtProjectNumberHeader).toBeVisible();
+      await expect(this.srtSupplierNameHeader).toBeVisible();
+      await expect(this.srtContractTypeHeader).toBeVisible();
+      await expect(this.srtProjectManagerHeader).toBeVisible();
+      await expect(this.srtPOStatusHeader).toBeVisible();
+      await expect(this.srtCOIExpirationDateHeader).toBeVisible();
+      await expect(this.srtLastCOICheckDateHeader).toBeVisible();
+      await expect(this.srtOpenButtonText).toBeVisible();
+    });
+  }
+
+async paginationUI() {
+  await test.step('Verify pagination elements', async () => { 
+    await expect(this.rowsPerPageText).toBeVisible();
+    await expect(this.rowsPerPageDropdown).toBeVisible();
+    await expect(this.pageInfo).toBeVisible();
+});
+}
+
+}
+
 
 

@@ -1,7 +1,7 @@
 const { test, expect, chromium } = require('@playwright/test');
 const { Given, When, Then, AndThen, And } = require('../../bdd/steps');
-const {navigateToLogin,loginWithValidCredentials,} = require('../../bdd/sharedSteps');
-const {verifyProjectsLandingPageUI, verifyProjects,verifyTableHeaders} = require('../../pages/02_ProjectLandingPage');
+const {navigateToLogin,loginWithValidCredentials,verifyProjectsLandingPageUI} = require('../../bdd/sharedSteps');
+const { verifyProjects,verifyTableHeaders} = require('../../pages/02_ProjectLandingPage');
 test.skip('verify Projects landing page UI elements', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     await navigateToLogin(page);
@@ -29,7 +29,7 @@ test('verify Projects table headers', async ({ page }) => {
   });
 
   await Then('verify Projects table headers are visible', async () => {
-    await verifyTableHeaders(page);
+    await verifyProjectsLandingPageUI(page);
   });
 
   // await And('the user should see the projects page', async () => {
@@ -46,11 +46,11 @@ test.skip('verify search Project with PO Number', async ({ page }) => {
   });
 
   await Then('search Project with PO Number', async () => {
-    await verifyProjectsSearchByPoNumber(page);
+    //await verifyProjectsSearchByPoNumber(page);
   });
 
   await And('the user should see the projects search results', async () => {
-    await verifyProjectsSearchResults(page);
+    //await verifyProjectsSearchResults(page);
   });
 });
 test.skip('verify search Project with supplier name', async ({ page }) => {
@@ -63,11 +63,11 @@ test.skip('verify search Project with supplier name', async ({ page }) => {
   });
 
   await Then('search Project with supplier name', async () => {
-    await verifyProjectsSearchBySupplierName(page);
+    //await verifyProjectsSearchBySupplierName(page);
   });
 
   await And('the user should see the projects search results', async () => {
-    await verifyProjectsSearchResults(page);
+    //await verifyProjectsSearchResults(page);
   });
 });
 

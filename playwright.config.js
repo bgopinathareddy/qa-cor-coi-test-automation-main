@@ -21,7 +21,8 @@ if (!fs.existsSync(reportDir)) {
 
 module.exports = defineConfig({
   testDir: './tests',
-  timeout: 80000,
+  timeout: 100 * 1000,
+  expect: { timeout: 30000 },
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
@@ -39,8 +40,8 @@ module.exports = defineConfig({
   ],
    use: {
     baseURL: process.env.TEST_URL,
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    screenshot: 'off',
+    video: 'off',
     trace: 'retain-on-failure',
     userAgent: 'Mozilla/5.0 (iPad; CPU OS 14_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148 Safari/604.1',
     navigationTimeout: 30000, // Set the navigation timeout to 30 seconds

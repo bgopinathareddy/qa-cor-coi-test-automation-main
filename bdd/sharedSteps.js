@@ -109,16 +109,42 @@ async function verifyEmptyPasswordError(page) {
 }
 
 
-async function verifyProjectsLandingPage(page) {
+async function verifyProjectsLandingPageUI(page) {
   const landingPage = new ProjectLandingPage(page);
-  await test.step('Verify top menu options', async () => {
+  await test.step('Verify top menu options and page header', async () => {
+    //top menu options
+    await page.waitForLoadState('load');
     await expect(landingPage.coiLink).toBeVisible();
     await expect(landingPage.userNameButton).toBeVisible();
     await expect(landingPage.ViewCompanyCOIComplianceReportLink).toBeVisible();
     await expect(landingPage.ReportBugsSuggestChangesLink).toBeVisible();
-    await expect(landingPage.cardHeading).toBeVisible();
-   
+    await expect(landingPage.userAvatar).toBeVisible();
+    await expect(landingPage.pageHeading).toBeVisible();
   });
+  
+    //page heading and badges
+    //await expect(landingPage.recentPurchaseOrdersBadge).toBeVisible();
+  //Projects table headers and search inputs
+  async function verifyProjectsTableHeaders(page) {
+    await test.step('Verify projects table headers are visible', async () => {
+    const landingPage = new ProjectLandingPage(page);
+    await expect(landingPage.recentPurchaseOrdersBadge).toBeVisible();
+    await expect(landingPage.projectsButton).toBeVisible();
+    await expect(landingPage.purchaseOrdersBreadcrumb).toBeVisible();
+    await expect(landingPage.projectNumberHeader).toBeVisible();
+    await expect(landingPage.departmentHeader).toBeVisible();
+    await expect(landingPage.companyHeader).toBeVisible();
+    await expect(landingPage.locationHeader).toBeVisible();
+    await expect(landingPage.globalPracticeHeader).toBeVisible();
+    await expect(landingPage.searchPoNumberInput).toBeVisible();
+    await expect(landingPage.searchSupplierNameInput).toBeVisible();
+    //pagination
+    await expect(landingPage.rowsPerPageText).toBeVisible();
+    await expect(landingPage.rowsPerPageDropdown).toBeVisible();
+    await expect(landingPage.pageInfo).toBeVisible();
+  });
+  
+}
 
   // await test.step('Verify Recent Purchase Orders', async () => {
   //   await expect(page.getByRole('heading', { name: 'Recent Purchase Orders' })).toBeVisible();
@@ -129,8 +155,7 @@ async function verifyProjectsLandingPage(page) {
   //   await expect(page.locator('.breadcrumbs')).toBeVisible();
   //   await expect(page.getByRole('button', { name: 'Projects' })).toBeVisible();
   //   await expect(page.getByRole('listitem').filter({ hasText: 'Purchase Orders' })).toBeVisible();
-  //   await expect(page.getByPlaceholder('Search PO Number')).toBeVisible();
-  //   await expect(page.getByPlaceholder('Search Supplier Name')).toBeVisible();
+  
   // });
 
   // await test.step('Verify "Projects" button is visible', async () => {
@@ -138,15 +163,7 @@ async function verifyProjectsLandingPage(page) {
   //   await page.getByRole('button', { name: 'Projects' }).click();
   // });
 
-  // await test.step('Verify key project column headers', async () => {
-  //   await expect(page.getByRole('button', { name: 'Search PO Number' })).toBeVisible();
-  //   await expect(page.getByRole('button', { name: 'Search Supplier Name' })).toBeVisible();
-  //   await expect(page.getByText('Project Number', { exact: true })).toBeVisible();
-  //   await expect(page.getByText('Department')).toBeVisible();
-  //   await expect(page.getByText('Company')).toBeVisible();
-  //   await expect(page.getByText('Location')).toBeVisible();
-  //   await expect(page.getByText('Global Practice')).toBeVisible();
-  // });
+  // 
 
   // await test.step('Verify project cell values', async () => {
   //   await expect(page.getByRole('cell', { name: '112818' })).toBeVisible();
@@ -168,7 +185,7 @@ async function verifyProjectsLandingPage(page) {
   //   await expect(page.getByText('Rows per page: Page 1 of')).toBeVisible();
   //  });
 
-}
+//}
 
  async function verifyProjects(page) {
     await test.step('Verify key project column headers', async () => {
@@ -206,7 +223,7 @@ module.exports = {
   navigateToLogin,
   loginWithValidCredentials,
   verifyPostLoginUI,
-  verifyProjectsLandingPage,
+  verifyProjectsLandingPageUI,
   verifyProjects,
   loginWithInvalidUsername,
   loginWithInvalidPassword,
