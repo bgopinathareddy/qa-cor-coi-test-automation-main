@@ -1,6 +1,8 @@
-const { test, expect } = require('@playwright/test');
-require('dotenv').config();import LoginPage from '../pages/01_LoginPage';
-import ProjectLandingPage from '../pages/02_ProjectLandingPage';
+import { test, expect } from '@playwright/test';
+import dotenv from 'dotenv';
+dotenv.config();
+import LoginPage from '../pages/01_LoginPage';
+import ProjectLandingPage from '../pages/02_RecentPurchaseOrdersPage.js';
 
 //Login page methods
 async function navigateToLogin(page) {
@@ -154,10 +156,17 @@ async function VerifySearchprojectOrdersResultsTableHeaders(page) {
     await landingPage.ProjectsOrdersSearchResultsTableHeaders()
   });
 }
-   
+async function openRecentPurchaseOrders(page) {
+  const landingPage = new ProjectLandingPage(page);
+  await test.step('Click on Recent Purchase Orders to open it', async () => {
+    await page.waitForTimeout(50000);
+    await landingPage.openRecentPurchaseOrdersInHomepage();
+  });
+} 
 
 
-module.exports = {
+
+export {
   navigateToLogin,
   loginWithValidCredentials,
   verifyPostLoginUI,
@@ -173,8 +182,8 @@ module.exports = {
   VerifyProjectsTableHeaders,
   VerifySearchprojectOrdersWithProjectNumber,
   VerifySearchprojectOrdersWithSupplierName,
-  VerifySearchprojectOrdersResultsTableHeaders
-
+  VerifySearchprojectOrdersResultsTableHeaders,
+  openRecentPurchaseOrders
 };
 
  

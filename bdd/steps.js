@@ -1,4 +1,4 @@
-const { test } = require('@playwright/test');
+import { test } from '@playwright/test';
 
 function validate(description) {
   if (!description || typeof description !== 'string') {
@@ -26,4 +26,4 @@ async function And(description, fn) {
   await test.step(`And ${description}`, fn);
 }
 
-module.exports = { Given, When, Then, And };
+export { Given, When, Then, And };
