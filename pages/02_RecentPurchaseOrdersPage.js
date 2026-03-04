@@ -98,11 +98,11 @@ export default class ProjectLandingPage {
     });
   }
 
-  // async clickRecentPurchaseOrders() {
-  //   await test.step('Click on Recent Purchase Orders heading', async () => {
-  //     await this.recentPurchaseOrdersHeading.click();
-  //   });
-  // }
+  async clickBackToAllPurchaseOrders() {
+    await test.step('Click on Recent Purchase Orders heading', async () => {
+      await this.backToAllLink.click();
+    });
+  }
 
   async clickProjectsButton() {
     await test.step('Click Projects button', async () => {
@@ -230,13 +230,15 @@ async verifyProjectsTableColumnHeaders() {
   async searchByPoNumber(poNumber) {
     await test.step('Search by PO Number', async () => {
       await expect(this.searchPoNumberInput).toBeVisible();
-      await this.searchPoNumberInput.fill(poNumber).press('Enter');
+      await this.searchPoNumberInput.fill(poNumber);
+      await this.searchPoNumberInput.press('Enter');
     });
   }
   async searchBySupplierName(supplierName) {
     await test.step('Search by Supplier Name', async () => {
       await expect(this.searchSupplierNameInput).toBeVisible();
-      await this.searchSupplierNameInput.fill(supplierName).press('Enter');
+      await this.searchSupplierNameInput.fill(supplierName);
+      await this.searchSupplierNameInput.press('Enter');
     });
   }
   async ProjectsOrdersSearchResultsTableHeaders() {
@@ -260,6 +262,48 @@ async paginationUI() {
     await expect(this.pageInfo).toBeVisible();
 });
 }
+async verifyRecentPurchaseOrdersCard() {
+    await test.step('Verify Recent Purchase Orders card UI', async () => {
+      await expect(this.cardHeading).toBeVisible();
+      await expect(this.readyBadge).toBeVisible();
+
+      // Keep snapshots minimal and resilient
+      await expect(this.page.locator('body')).toMatchAriaSnapshot(`- text: Ready For Review`);
+      await expect(this.page.locator('body')).toMatchAriaSnapshot(`- paragraph: PO Number`);
+      await expect(this.page.locator('body')).toMatchAriaSnapshot(`- paragraph: /\\d+/`);
+      await expect(this.page.locator('body')).toMatchAriaSnapshot(`
+        - paragraph:
+        - text: "Project Number:"
+        - strong: /\\d+/
+      `);
+      await expect(this.page.locator('body')).toMatchAriaSnapshot(`
+        - paragraph:
+        - text: "Supplier:"
+        - strong: LOCKTON
+      `);
+      await expect(this.page.locator('body')).toMatchAriaSnapshot(`- paragraph: Open`);
+    });
+  }
+async openRecentPurchaseOrdersInHomepage() {
+    await test.step('Open a Recent Purchase Order', async () => {
+      // Prefer a targeted locator. Example patterns:
+      // 1) If each PO row has a container test id:
+      // await this.page.getByTestId('po-row').first().getByRole('link', { name: 'Open' }).click();
+      //
+      // 2) If the entire row is the link with a long accessible name, match by key terms:
+      // await this.page.getByRole('link', { name: /Ready For Review .* Open$/ }).first().click();
+
+      // Simple fallback (least stable): click the first "Open" link.
+      await expect(this.firstOpenLink.first()).toBeVisible();
+      await this.firstOpenLink.first().click();
+    });
+  }
+async openProjectFromSearchResultInHomepage() {
+    await test.step('open project from search results', async () => {
+         await this.ProjectsOrdersSearchResultsTableHeaders()
+         await this.srtOpenButton.first().click();
+    });
+  }
 
 }
 

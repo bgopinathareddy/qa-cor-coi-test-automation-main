@@ -138,7 +138,7 @@ async function VerifySearchprojectOrdersWithProjectNumber(page) {
   const landingPage = new ProjectLandingPage(page);
   await test.step('Verify search purchase orders with project number', async () => {
     await page.waitForTimeout(10000);
-    await landingPage.searchByPoNumber()
+    await landingPage.searchByPoNumber("247485")
   });
 }
 
@@ -146,7 +146,7 @@ async function VerifySearchprojectOrdersWithSupplierName(page) {
   const landingPage = new ProjectLandingPage(page);
   await test.step('Verify search purchase orders with supplier name', async () => {
     await page.waitForTimeout(10000);
-    await landingPage.searchBySupplierName()
+    await landingPage.searchBySupplierName("cmr")
   });
 }
 async function VerifySearchprojectOrdersResultsTableHeaders(page) {
@@ -163,10 +163,47 @@ async function openRecentPurchaseOrders(page) {
     await landingPage.openRecentPurchaseOrdersInHomepage();
   });
 } 
+async function openProjectFromSearchResult(page) {
+  const landingPage = new ProjectLandingPage(page);
+  await test.step('Click on project from search results to open it', async () => {
+    await page.waitForTimeout(50000);
+    await landingPage.openProjectFromSearchResultInHomepage();
+  });
+} 
+async function navigateToHomepage(page) {
+  const landingPage = new ProjectLandingPage(page);
+  await test.step('Navigate to homepage', async () => {
+    await page.waitForTimeout(10000);
+    await landingPage.navigateToCOI();
+  });
+}
 
+async function navigateBackToPurchaseOrders(page) { 
+  const landingPage = new ProjectLandingPage(page);
+  await test.step('Navigate back to purchase orders from PO details page', async () => {
+    await page.waitForTimeout(10000);
+    await landingPage.clickBackToAllPurchaseOrders();
+  });
+}
 
+async function verifyPaginationForProjectsTable(page) {
+  const landingPage = new ProjectLandingPage(page);
+  await test.step('Verify pagination for projects table', async () => {
+    await page.waitForTimeout(10000);
+    await landingPage.verifyPagination();
+  });
+}
+
+async function verifyPurchaseOrderDetailsPageUI(page) {
+  const landingPage = new ProjectLandingPage(page);
+  await test.step('User should be able to see COI History and Status section in PO details page', async () => {
+    await page.waitForTimeout(10000);
+     await landingPage.verifyPurchaseOrderDetailsPage();
+  });
+}
 
 export {
+  //Login page methods
   navigateToLogin,
   loginWithValidCredentials,
   verifyPostLoginUI,
@@ -183,7 +220,12 @@ export {
   VerifySearchprojectOrdersWithProjectNumber,
   VerifySearchprojectOrdersWithSupplierName,
   VerifySearchprojectOrdersResultsTableHeaders,
-  openRecentPurchaseOrders
+  openRecentPurchaseOrders,
+  openProjectFromSearchResult,
+  navigateToHomepage,
+  navigateBackToPurchaseOrders,
+  verifyPaginationForProjectsTable,
+  verifyPurchaseOrderDetailsPageUI
 };
 
  
