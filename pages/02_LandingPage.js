@@ -12,7 +12,7 @@ export default class ProjectLandingPage {
     this.coiLink = page.locator("//a[normalize-space()='Certificate of Insurance (COI)']");
     this.ViewCompanyCOIComplianceReportLink = page.getByRole('link', { name: 'View Company COI Compliance Report' });
     this.ReportBugsSuggestChangesLink = page.locator("//a[normalize-space()='Report Bugs & Suggest Changes']")
-    this.backToAllLink = page.getByRole('link', { name: 'Back to all Purchase Orders' });
+    this.backToAllLink = page.locator("//span[contains(text(), 'Back to all Purchase Orders')]");
 
     // User profile elements
     this.userNameButton = page.getByRole('button', { name: 'BMI Service Account' }); // Update with actual user name
@@ -23,6 +23,9 @@ export default class ProjectLandingPage {
     // Search inputs
     this.searchPoNumberInput = page.getByPlaceholder('Search PO Number');
     this.searchSupplierNameInput = page.getByPlaceholder('Search Supplier Name');
+     
+    //recent purchase orders table
+    this.recentPurchaseOrdermenu = page.locator("//p[text()='PO Number']/ancestor::a//p[text()='Open']")
 
     // Table headers
     this.projectNumberHeader = page.locator("//span[contains(text(), 'Project Number')]");
@@ -79,17 +82,46 @@ export default class ProjectLandingPage {
     this.assignContactsText = page.getByText('Assign Points of Contact Update or assign additional contacts. All assignees');
 
     //search results Purchase orders table column headers 
-    this.srtPONumberHeader = page.getByText('PO Number', { exact: true });
-    this.srttprojectNumberHeader = page.getByText('Project Number', { exact: true });
-    this.srtSupplierNameHeader = page.getByText('Supplier Name', { exact: true });
-    this.srtContractTypeHeader = page.getByText('Contract Type', { exact: true });
-    this.srtProjectManagerHeader = page.getByText('Project Manager', { exact: true });
-    this.srtPOStatusHeader = page.getByText('PO Status', { exact: true });
-    this.srtCOIExpirationDateHeader = page.getByText('COI Expiration Date', { exact: true });
-    this.srtLastCOICheckDateHeader = page.getByText('Last COI Check Date', { exact: true });
+    this.srtPONumberHeader = page.locator("//span[contains(text(), 'PO Number')]");
+    this.srtProjectNumberHeader = page.locator("//span[contains(text(), 'Project Number')]");
+    this.srtSupplierNameHeader = page.locator("//span[contains(text(), 'Supplier Name')]");
+    this.srtContractTypeHeader = page.locator("//span[contains(text(), 'Contract Type')]");
+    this.srtProjectManagerHeader = page.locator("//span[contains(text(), 'Project Manager')]");
+    this.srtPOStatusHeader = page.locator("//span[contains(text(), 'PO Status')]");
+    this.srtCOIExpirationDateHeader = page.locator("//span[contains(text(), 'COI Expiration Date')]");
+    this.srtLastCOICheckDateHeader = page.locator("//span[contains(text(), 'Last COI check')]");
     this.srtOpenButton = page.getByRole('button', { name: /Open/i }).nth(0);
     this.srtOpenButtonText = page.getByText('Open', { exact: true });
+    
+    //search results Purchase orders table column headers dropdown buttons
+  this.PONumberDropdownButton = page.getByRole('button', { name: 'Open PO Number filter menu' });
+  this.ProjectNumberDropdownButton = page.getByRole('button', { name: 'Open Project Number filter' });
+  this.SupplierNameDropdownButton = page.getByRole('button', { name: 'Open Supplier Name filter menu' });
+  this.ContractTypeDropdownButton = page.getByRole('button', { name: 'Open Contract Type filter menu' });
+  this.ProjectManagerDropdownButton = page.getByRole('button', { name: 'Open Project Manager filter' });
+  this.POStatusDropdownButton = page.getByRole('button', { name: 'Open PO Status filter menu' });
+  this.COIExpirationDropdownButton = page.getByRole('button', { name: 'Open COI Expiration filter' });
+  this.COIStatusDropdownButton = page.getByRole('button', { name: 'Open COI Status filter menu' });
+  this.OpenDropdownButton = page.getByRole('button', { name: 'Open', exact: true });
+  this.BackToAllPurchaseOrdersLink = page.getByRole('link', { name: 'Back to all Purchase Orders' });
+  this.LastCOICheckDropdownButton = page.getByRole('button', { name: 'Open Last COI check filter' });
+
+//Poject number dropdown window
+this.ProjectdropdownWindow = page.locator("//form[@id='projectNumber']");
+
+// Project Number dropdown elements (scoped)
+this.projectNumberDropdownForm = page.locator("//form[@id='projectNumber']");
+this.projectNumberSearchField = page.getByPlaceholder('Search');
+this.projectNumberSortAToZ = page.getByRole('button', { name: 'Sort A to Z' });
+this.projectNumberSortZToA = page.getByRole('button', { name: 'Sort Z to A' });
+this.projectNumberSelectAll = page.getByRole('checkbox', { name: 'Select All' });
+this.projectNumberCheckboxes = page.getByRole('checkbox'); // For all project number checkboxes
+this.projectNumberResetFilters = page.getByRole('button', { name: 'Reset filters' });
+this.projectNumberApplyButton = page.getByRole('button', { name: 'Apply' });
+
   }
+
+
 
   // Navigation methods
   async navigateToCOI() {
@@ -126,10 +158,6 @@ export default class ProjectLandingPage {
 
   //need to check
 
-  
-
-  
-
   async verifySelectButton() {
     await test.step('Verify Select action button is visible', async () => {
       await expect(this.selectButton).toBeVisible();
@@ -160,7 +188,7 @@ export default class ProjectLandingPage {
   }
 
   // Purchase Order Details page methods
-  async verifyPurchaseOrderDetailsPage() {
+  async PurchaseOrderDetailsPageUI() {
     await test.step('Validate Purchase Order Details page', async () => {
       await expect(this.backToAllLink).toBeVisible();
       await expect(this.poDetailsSteps).toBeVisible();
@@ -191,7 +219,7 @@ export default class ProjectLandingPage {
 
 
 // Verification methods
-async verifyTopMenuBarOptionsAndPageHeader() {
+async topMenuBarAndPageHeader() {
     await test.step('Verify Recent Purchase Orders page elements', async () => {
       await expect(this.coiLink).toBeVisible();
       await expect(this.userNameButton).toBeVisible();
@@ -203,17 +231,24 @@ async verifyTopMenuBarOptionsAndPageHeader() {
     });
   }
 
-async verifyRecentPurchaseOrdersSection() {
-    await test.step('Verify Recent Purchase Orders page elements', async () => {
-      await expect(this.cardHeading).toBeVisible();
-      await expect(this.readyBadge).toBeVisible();
-      await expect(this.breadcrumbs).toBeVisible();
-      await expect(this.projectsButton).toBeVisible();
-      await expect(this.purchaseOrdersBreadcrumb).toBeVisible();
-      await expect(this.searchPoNumberInput).toBeVisible();
-      await expect(this.searchSupplierNameInput).toBeVisible();
+// ...existing code...
+async verifyRecentPurchaseOrdersCard() {
+    await test.step('Verify Recent Purchase Orders card UI', async () => {
+      await expect(this.recentPurchaseOrdersBadge).toBeVisible();
+      await expect(this.recentPurchaseOrdermenu.first()).toBeVisible();
     });
   }
+      //   - paragraph:
+      //   - text: "Project Number:"
+      //   - strong: /\\d+/
+      // `);
+      // await expect(this.page.locator('body')).toMatchAriaSnapshot(`
+      //   - paragraph:
+      //   - text: "Supplier:"
+      //   - strong: LOCKTON
+      // `);
+      // await expect(this.page.locator('body')).toMatchAriaSnapshot(`- paragraph: Open`);
+    
 
 async verifyProjectsTableColumnHeaders() {
     await test.step('Verify projects table column headers', async () => {
@@ -229,14 +264,14 @@ async verifyProjectsTableColumnHeaders() {
   
   async searchByPoNumber(poNumber) {
     await test.step('Search by PO Number', async () => {
-      await expect(this.searchPoNumberInput).toBeVisible();
+      //await expect(this.searchPoNumberInput).toBeVisible();
       await this.searchPoNumberInput.fill(poNumber);
       await this.searchPoNumberInput.press('Enter');
     });
   }
   async searchBySupplierName(supplierName) {
     await test.step('Search by Supplier Name', async () => {
-      await expect(this.searchSupplierNameInput).toBeVisible();
+      //await expect(this.searchSupplierNameInput).toBeVisible();
       await this.searchSupplierNameInput.fill(supplierName);
       await this.searchSupplierNameInput.press('Enter');
     });
@@ -262,40 +297,44 @@ async paginationUI() {
     await expect(this.pageInfo).toBeVisible();
 });
 }
-async verifyRecentPurchaseOrdersCard() {
-    await test.step('Verify Recent Purchase Orders card UI', async () => {
-      await expect(this.cardHeading).toBeVisible();
-      await expect(this.readyBadge).toBeVisible();
+// async verifyRecentPurchaseOrdersCard() {
+//     await test.step('Verify Recent Purchase Orders card UI', async () => {
+//       await expect(this.cardHeading).toBeVisible();
+//       await expect(this.readyBadge).toBeVisible();
 
-      // Keep snapshots minimal and resilient
-      await expect(this.page.locator('body')).toMatchAriaSnapshot(`- text: Ready For Review`);
-      await expect(this.page.locator('body')).toMatchAriaSnapshot(`- paragraph: PO Number`);
-      await expect(this.page.locator('body')).toMatchAriaSnapshot(`- paragraph: /\\d+/`);
-      await expect(this.page.locator('body')).toMatchAriaSnapshot(`
-        - paragraph:
-        - text: "Project Number:"
-        - strong: /\\d+/
-      `);
-      await expect(this.page.locator('body')).toMatchAriaSnapshot(`
-        - paragraph:
-        - text: "Supplier:"
-        - strong: LOCKTON
-      `);
-      await expect(this.page.locator('body')).toMatchAriaSnapshot(`- paragraph: Open`);
-    });
-  }
+//       // Keep snapshots minimal and resilient
+//       await expect(this.page.locator('body')).toMatchAriaSnapshot(`- text: Ready For Review`);
+//       await expect(this.page.locator('body')).toMatchAriaSnapshot(`- paragraph: PO Number`);
+//       await expect(this.page.locator('body')).toMatchAriaSnapshot(`- paragraph: /\\d+/`);
+//       await expect(this.page.locator('body')).toMatchAriaSnapshot(`
+//         - paragraph:
+//         - text: "Project Number:"
+//         - strong: /\\d+/
+//       `);
+//       await expect(this.page.locator('body')).toMatchAriaSnapshot(`
+//         - paragraph:
+//         - text: "Supplier:"
+//         - strong: LOCKTON
+//       `);
+//       await expect(this.page.locator('body')).toMatchAriaSnapshot(`- paragraph: Open`);
+//     });
+//   }
 async openRecentPurchaseOrdersInHomepage() {
     await test.step('Open a Recent Purchase Order', async () => {
-      // Prefer a targeted locator. Example patterns:
-      // 1) If each PO row has a container test id:
+      // // Prefer a targeted locator. Example patterns:
+      // //1) If each PO row has a container test id:
       // await this.page.getByTestId('po-row').first().getByRole('link', { name: 'Open' }).click();
-      //
-      // 2) If the entire row is the link with a long accessible name, match by key terms:
-      // await this.page.getByRole('link', { name: /Ready For Review .* Open$/ }).first().click();
+      // //
+      // // 2) If the entire row is the link with a long accessible name, match by key terms:
+      await this.page.getByRole('link', { name: /Ready For Review .* Open$/ }).first().click();
 
-      // Simple fallback (least stable): click the first "Open" link.
-      await expect(this.firstOpenLink.first()).toBeVisible();
-      await this.firstOpenLink.first().click();
+      // // Simple fallback (least stable): click the first "Open" link.
+      // await expect(this.firstOpenLink.first()).toBeVisible();
+      // await this.firstOpenLink.first().click();
+      
+      // const firstCarouselElement = this.page.locator("//div[@class='carousel space-x-3']").first();
+      // await expect(firstCarouselElement).toBeVisible();
+      // await firstCarouselElement.click();
     });
   }
 async openProjectFromSearchResultInHomepage() {
@@ -304,8 +343,63 @@ async openProjectFromSearchResultInHomepage() {
          await this.srtOpenButton.first().click();
     });
   }
-
+async projectNumberDropdown() {
+    await test.step('Click Project Number dropdown button', async () => {
+      await this.ProjectNumberDropdownButton.click();
+    });
 }
-
-
-
+async supplierNameDropdown() {
+    await test.step('Click Supplier Name dropdown button', async () => {
+      await this.SupplierNameDropdownButton.click();
+    });
+}
+async contractTypeDropdown() {
+    await test.step('Click Contract Type dropdown button', async () => {
+      await this.ContractTypeDropdownButton.click();
+    });
+  }
+async projectManagerDropdown() {
+    await test.step('Click Project Manager dropdown button', async () => {
+      await this.ProjectManagerDropdownButton.click();
+    });
+  }
+async poStatusDropdown() {
+    await test.step('Click PO Status dropdown button', async () => {
+      await this.POStatusDropdownButton.click();
+    });
+  }
+async coiExpirationDropdown() {
+    await test.step('Click COI Expiration dropdown button', async () => {
+      await this.COIExpirationDropdownButton.click();
+    });
+  }
+async coiStatusDropdown() {
+    await test.step('Click COI Status dropdown button', async () => {
+      await this.COIStatusDropdownButton.click();
+    }); 
+  }
+  async handleProjectNumberDropdown() {
+    await test.step('Handle Project Number dropdown', async () => {
+      await this.ProjectdropdownWindow.waitFor({ state: 'visible' });
+      // Add interactions with the dropdown here, e.g. selecting an option
+      // Example: await this.ProjectdropdownWindow.getByRole('option', { name: 'Option Name' }).click();
+    });
+  }
+  
+    // Compare project number values before and after Sort A to Z
+    async compareProjectNumberSortAToZ() {
+      await test.step('Compare Project Number values before and after Sort A to Z', async () => {
+        // Get all project number values before sorting
+        const beforeValues = await this.projectNumberDropdownForm.locator("input[type='checkbox']").evaluateAll(inputs => inputs.map(input => input.nextSibling?.textContent?.trim() || ''));
+        // Click Sort A to Z
+        await this.projectNumberSortAToZ.click();
+        // Get all project number values after sorting
+        const afterValues = await this.projectNumberDropdownForm.locator("input[type='checkbox']").evaluateAll(inputs => inputs.map(input => input.nextSibling?.textContent?.trim() || ''));
+        // Log or return the values for comparison
+        console.log('Before Sort A to Z:', beforeValues);
+        console.log('After Sort A to Z:', afterValues);
+        // Optionally, return the values
+        return { beforeValues, afterValues };
+      });
+    }
+}

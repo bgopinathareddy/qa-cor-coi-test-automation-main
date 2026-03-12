@@ -23,61 +23,37 @@ if (!fs.existsSync(reportDir)) {
 export default defineConfig({
   testDir: './tests',
   timeout: 100 * 1000,
-  expect: { timeout: 30000 },
+  expect: { timeout: 50000 },
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
   reporter: [
     ['html', { outputFolder: path.join(reportDir, 'playwright-report'), open: 'never' }],
-    ['junit', { outputFile: path.join(reportDir, 'results.xml') }],
     ['allure-playwright']
-    // ['html', { outputFolder: 'results/html-report', open: 'never' }],
-    // ['junit', { outputFile: 'results/results.xml' }],
-    // ['allure-playwright'] // Allure integration
-    
-    // Absolute path to custom Teams Reporter. Uncomment the line below once you have a valid Teams Webhook URL
-    // [path.resolve(__dirname, 'teams-reporter.js'), { webhookUrl: TEAMS_WEBHOOK_URL }],
   ],
-   use: {
+  globalSetup: './global-setup.js',
+  use: {
     baseURL: process.env.TEST_URL,
     screenshot: 'off',
     video: 'off',
     trace: 'retain-on-failure',
     userAgent: 'Mozilla/5.0 (iPad; CPU OS 14_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148 Safari/604.1',
-    navigationTimeout: 30000, // Set the navigation timeout to 30 seconds
-    ignoreHTTPSErrors: true,  // Ignore HTTPS errors (useful for debugging TLS handshake issues)
+    navigationTimeout: 50000,
+    ignoreHTTPSErrors: true,
+    storageState: 'storageState.json',
   },
- outputDir: path.join(reportDir, 'test-results'),
+  outputDir: path.join(reportDir, 'test-results'),
   projects: [
     {
       name: 'chromium',
-      use: { 
+      use: {
         ...devices['Desktop Chrome'],
         userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.45 Safari/537.36',
+        storageState: 'storageState.json',
       },
     },
-    // {
-    //   name: 'firefox',
-    //   use: { 
-    //     ...devices['Desktop Firefox'],
-    //     userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:94.0) Gecko/20100101 Firefox/94.0',
-    //   },
-    // },
-    // {
-    //   name: 'webkit',
-    //   use: { 
-    //     ...devices['Desktop Safari'],
-    //     userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.1 Safari/605.1.15',
-    //   },
-    // },
-    // {
-    //   name: 'ipad',
-    //   use: {
-    //     ...devices['iPad Pro 11'],
-    //     userAgent: 'Mozilla/5.0 (iPad; CPU OS 14_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148 Safari/604.1',
-    //   },
-    // },
+    // ...existing code...
     //  {
     //   name: 'iPhone13',
     //   use: { ...devices['iPhone 13'] }

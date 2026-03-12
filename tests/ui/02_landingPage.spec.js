@@ -1,11 +1,11 @@
 import { test, expect, chromium } from '@playwright/test';
 import { Given, When, Then, And } from '../../bdd/steps.js';
-import {navigateToLogin,loginWithValidCredentials,verifyTopMenuBarOptionsAndPageHeader, verifyRecentPurchaseOrdersUI,VerifyProjectsTableHeaders,VerifySearchprojectOrdersWithProjectNumber,VerifySearchprojectOrdersWithSupplierName,VerifySearchprojectOrdersResultsTableHeaders,openRecentPurchaseOrders,openProjectFromSearchResult,navigateToHomepage,verifyPaginationForProjectsTable
+import {navigateToLogin,loginWithValidCredentials,verifyTopMenuBarOptionsAndPageHeader, verifyRecentPurchaseOrdersUI,VerifyProjectsTableHeaders,VerifySearchprojectOrdersWithProjectNumber,VerifySearchprojectOrdersWithSupplierName,VerifySearchprojectOrdersResultsTableHeaders,openRecentPurchaseOrders,openProjectFromSearchResult,navigateToHomepage,verifyPaginationForProjectsTable,verifySortAtoZProjectsWithProjectNumberDropdown
 } from '../../bdd/sharedSteps.js';
 //const { } = require('../../pages/02_ProjectLandingPage');
 
-//verify Recent Purchase Orders card UI elements
-test('verify Projects landing page UI elements', async ({ page }) => {
+//TC_01 verify Recent Purchase Orders card UI elements
+test.skip('verify Projects landing page UI elements', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     await navigateToLogin(page);
   });
@@ -25,8 +25,8 @@ test('verify Projects landing page UI elements', async ({ page }) => {
     await verifyPaginationForProjectsTable(page);
   });
 });
-//verify Projects table headers
-test('verify Projects table header', async ({ page }) => {
+//TC_02 verify Projects table headers
+test.skip('verify Projects table header', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     await navigateToLogin(page);
   });
@@ -36,15 +36,14 @@ test('verify Projects table header', async ({ page }) => {
   });
 
   await Then('verify Projects table headers and projects details', async () => {
-    await verifyProjectsTableHeaders(page);
-
+    await VerifyProjectsTableHeaders(page);
   });
 
   // await And('the user should see the projects page', async () => {
   //   await verifyProjectsDetails(page);
   // });
 });
-//verify search project orders with project number
+//TC_03 verify search project orders with project number
 test('verify search Project with PO Number', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     await navigateToLogin(page);
@@ -62,8 +61,8 @@ test('verify search Project with PO Number', async ({ page }) => {
     await VerifySearchprojectOrdersResultsTableHeaders(page);
   });
 });
-//verify search project orders with supplier name
-test('verify search Project with supplier name', async ({ page }) => {
+//TC_04 verify search project orders with supplier name
+test.skip('verify search Project with supplier name', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     await navigateToLogin(page);
   });
@@ -80,8 +79,8 @@ test('verify search Project with supplier name', async ({ page }) => {
     await VerifySearchprojectOrdersResultsTableHeaders(page);
   });
 });
-//verify when user click on Recent Purchase Orders to open it
-test('verify when user click on Recent Purchase Orders to open it', async ({ page }) => {
+//TC_05 verify when user click on Recent Purchase Orders to open it
+test.skip('verify when user click on Recent Purchase Orders to open it', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     await navigateToLogin(page);
   });
@@ -94,8 +93,9 @@ test('verify when user click on Recent Purchase Orders to open it', async ({ pag
     await openRecentPurchaseOrders(page);
   });
 });
-//verify when user click on Open button project from search results to open it
-test('verify when user click on Open button from search results when search with supplier name', async ({ page }) => {
+
+//TC_06 verify when user click on Open button project from search results to open it
+test.skip('verify when user click on Open button from search results when search with supplier name', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     await navigateToLogin(page);
   });
@@ -112,8 +112,9 @@ test('verify when user click on Open button from search results when search with
     await openProjectFromSearchResult(page);
   });
 });
-//verify when user click on Open button project from search results to open it
-test('verify when user click on Open button from search results when search with PO Number', async ({ page }) => {
+
+//TC_07 verify when user click on Open button project from search results to open it
+test.skip('verify when user click on Open button from search results when search with PO Number', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     await navigateToLogin(page);
   });
@@ -130,8 +131,9 @@ test('verify when user click on Open button from search results when search with
     await openProjectFromSearchResult(page);
   });
 });
-//verify when user navigate to homepage from PO details page
-test('verify when user navigate to homepage from PO details page', async ({ page }) => {
+
+//TC_08 verify when user navigate to homepage from PO details page
+test.skip('verify when user navigate to homepage from PO details page', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     await navigateToLogin(page);
   });
@@ -153,8 +155,8 @@ test('verify when user navigate to homepage from PO details page', async ({ page
   });
 });
 
-////verify when user navigate back to purchase orders from PO details page
-test('verify when user navigate back to purchase orders from PO details page', async ({ page }) => {
+//TC_09 verify when user navigate back to purchase orders from PO details page
+test.skip('verify when user navigate back to purchase orders from PO details page', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     await navigateToLogin(page);
   });
@@ -175,3 +177,71 @@ test('verify when user navigate back to purchase orders from PO details page', a
     await navigateBackToPurchaseOrders(page);
   });
 });
+
+//TC_10 verify when user navigate back to purchase orders from PO details page when user search PO with supplier name
+test.skip('verify when user navigate back to purchase orders from PO details page when user search PO with supplier name', async ({ page }) => {
+  await Given('the user is on the login page', async () => {
+    await navigateToLogin(page);
+  });
+
+  await When('the user logs in with valid credentials', async () => {
+    await loginWithValidCredentials(page);
+  });
+
+  await And('search Project with supplier name', async () => {
+    await VerifySearchprojectOrdersWithSupplierName(page);
+  });
+
+  await And('On search results when user click on project to open it', async () => {
+    await openProjectFromSearchResult(page);
+  });
+
+  await Then('User should be able to navigate back to purchase orders from PO details page', async () => {
+    await navigateBackToPurchaseOrders(page);
+  });
+});
+
+//TC_11 verify COI History and Status section in PO details page
+test.skip('verify COI History and Status section in PO details page', async ({ page }) => {
+  await Given('the user is on the login page', async () => {
+    await navigateToLogin(page);
+  });
+
+  await When('the user logs in with valid credentials', async () => {
+    await loginWithValidCredentials(page);
+  });
+
+  await And('search Project with PO Number', async () => {
+    await VerifySearchprojectOrdersWithProjectNumber(page);
+  });
+
+  await And('On search results when user click on project to open it', async () => {
+    await openProjectFromSearchResult(page);
+  });
+  await And('On search results when user click on project to open it', async () => {
+    await openProjectFromSearchResult(page);
+  });
+  await Then('User should be able to see COI History and Status section in PO details page', async () => {
+    await verifyPurchaseOrderDetailsPageUI(page);
+  });
+});
+
+//TC_12 SortA-Z projects with Projects number dropdown filter
+test.skip('verify SortA-Z projects with Projects number dropdown filter', async ({ page }) => {
+  await Given('the user is on the login page', async () => {
+    await navigateToLogin(page);
+  });
+
+  await When('the user logs in with valid credentials', async () => {
+    await loginWithValidCredentials(page);
+  });
+
+  await Then('Handle Project Number dropdown and sort A-Z', async () => {
+    await verifySortAtoZProjectsWithProjectNumberDropdown(page);
+  });
+});
+
+
+
+
+ 

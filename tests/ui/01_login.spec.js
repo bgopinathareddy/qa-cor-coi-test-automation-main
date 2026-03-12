@@ -12,7 +12,7 @@ import {
   verifyEmptyPasswordError,
 } from '../../bdd/sharedSteps.js';
 
-// login with valid 
+// TC_01 login with valid credentials
 test('[smoke] User logs into COI with valid credentials', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     //await page.pause();
@@ -28,7 +28,7 @@ test('[smoke] User logs into COI with valid credentials', async ({ page }) => {
   });
 });
 
-//Login with invalid username
+//TC_02 Login with invalid username
 test.skip('[smoke] User logs into COI with invalid username', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     //await page.pause();
@@ -44,7 +44,7 @@ test.skip('[smoke] User logs into COI with invalid username', async ({ page }) =
   });
 });
 
-//Login with invalid password
+//TC_03 Login with invalid password
 test.skip('[smoke] User logs into COI with invalid password', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     //await page.pause();
@@ -60,8 +60,7 @@ test.skip('[smoke] User logs into COI with invalid password', async ({ page }) =
   });
 });
 
-//
-//Login without password
+//TC_04 Login without password
 test.skip('[smoke] User logs into COI without password', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     //await page.pause();

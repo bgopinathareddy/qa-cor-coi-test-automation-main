@@ -1,13 +1,24 @@
-// pages/RecentPurchaseOrders.js
 import { test, expect } from '@playwright/test';
 
-export class RecentPurchaseOrders {
+export class PODetailsPage {
   constructor(page) {
     this.page = page;
 
     // Prefer stable locators (data-testid). Fallbacks shown below:
     this.cardHeading = page.getByRole('heading', { name: 'Recent Purchase Orders' });
     this.readyBadge = page.getByText('Recent Purchase Orders Ready');
+
+    // Navigation and links
+    this.coiLink = page.locator("//a[normalize-space()='Certificate of Insurance (COI)']");
+    this.ViewCompanyCOIComplianceReportLink = page.getByRole('link', { name: 'View Company COI Compliance Report' });
+    this.ReportBugsSuggestChangesLink = page.locator("//a[normalize-space()='Report Bugs & Suggest Changes']")
+    this.backToAllLink = page.getByRole('link', { name: 'Back to all Purchase Orders' });
+
+    // User profile elements
+    this.userNameButton = page.getByRole('button', { name: 'BMI Service Account' }); // Update with actual user name
+    this.userAvatar = page.getByRole('img').nth(1);
+    // Dark mode toggle
+    this.darkModeToggle = page.getByTitle('Toggle Theme Switch')
 
     // Example row/link for the first PO card:
     this.firstOpenLink = page.getByRole('link', { name: /Open$/ }); // or a data-testid
@@ -63,7 +74,7 @@ export class RecentPurchaseOrders {
       // Avoid brittle hard-coding of PO numbers; use regex if needed:
       // await expect(this.page.getByRole('heading', { name: /Details for \d+ \(LOCKTON\)/ })).toBeVisible();
 
-      await expect(this.page.getByRole('button', { name: /Upload new certificate/i })).toBeVisible();
+      await expect(this.page.locator("//div//button[@class='btn btn-sm btn-secondary rounded-full']")).toBeVisible();
       await expect(this.page.getByRole('heading', { name: 'COI History and Status' })).toBeVisible();
       await expect(this.page.getByRole('cell', { name: 'Last Modified' })).toBeVisible();
       await expect(this.page.getByRole('cell', { name: 'Created' })).toBeVisible();

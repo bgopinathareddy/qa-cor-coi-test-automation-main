@@ -1,0 +1,124 @@
+name: Playwright CI Pipeline (Sharded + Allure)
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: playwright-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  playwright-tests:
+    name: Run Playwright Tests (Shard ${{ matrix.shard }})
+    runs-on: self-hosted
+
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1/4, 2/4, 3/4, 4/4]
+
+    container:
+      image: mcr.microsoft.com/playwright:v1.55.1-jammy
+      options: --ipc=host
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Node Dependencies
+        run: npm ci
+
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps
+
+      - name: Run Playwright Tests - Shard ${{ matrix.shard }}
+        run: |
+          npx playwright test --shard=${{ matrix.shard }} \
+          --reporter=line,json,allure-playwright
+        env:
+          CI: true
+          TEST_URL: ${{ secrets.TEST_URL }}
+          COI_USERNAME: ${{ secrets.COI_USERNAME }}
+          COI_PASSWORD: ${{ secrets.COI_PASSWORD }}
+          COI_INVALID_USERNAME: ${{ secrets.COI_INVALID_USERNAME }}
+          COI_INVALID_PASSWORD: ${{ secrets.COI_INVALID_PASSWORD }}
+          COI_UNAUTHORIZED_USER: ${{ secrets.COI_UNAUTHORIZED_USER }}
+
+      - name: Upload Playwright Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.shard }}
+          path: playwright-report
+
+      - name: Upload Allure Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-${{ matrix.shard }}
+          path: allure-results
+
+
+  merge-reports:
+    name: Merge Reports & Generate Allure
+    needs: playwright-tests
+    runs-on: self-hosted
+
+    container:
+      image: mcr.microsoft.com/playwright:v1.55.1-jammy
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Download Playwright Reports
+        uses: actions/download-artifact@v4
+        with:
+          path: reports
+
+      - name: Merge Playwright Reports
+        run: |
+          npx playwright merge-reports --reporter html reports/**/playwright-report
+
+      - name: Upload Merged Playwright Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-html-report
+          path: playwright-report
+          retention-days: 30
+
+      - name: Install Java (Required for Allure)
+        run: |
+          apt-get update
+          apt-get install -y openjdk-17-jre
+          java -version
+
+      - name: Install Allure CLI
+        run: npm install -g allure-commandline
+
+      - name: Download Allure Results
+        uses: actions/download-artifact@v4
+        with:
+          path: allure-results
+
+      - name: Merge Allure Results
+        run: |
+          mkdir merged-allure-results
+          find allure-results -name "*.json" -exec cp {} merged-allure-results \;
+
+      - name: Generate Allure HTML Report
+        run: |
+          allure generate merged-allure-results \
+          --clean \
+          --single-file \
+          -o allure-report
+
+      - name: Upload Allure Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-html-report
+          path: allure-report
+          retention-days: 30

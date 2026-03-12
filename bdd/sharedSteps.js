@@ -1,38 +1,28 @@
 import { test, expect } from '@playwright/test';
 import dotenv from 'dotenv';
 dotenv.config();
-import LoginPage from '../pages/01_LoginPage';
-import ProjectLandingPage from '../pages/02_RecentPurchaseOrdersPage.js';
+import LoginPage from '../pages/01_LoginPage.js';
+import ProjectLandingPage from '../pages/02_LandingPage.js';
 
 //Login page methods
 async function navigateToLogin(page) {
-  await test.step('Navigate to login page', async () => {
-    await page.goto(process.env.Test_URL || 'https://coi.test.burnsmcd.app/');
-  });
+  await page.goto(process.env.TEST_URL || 'https://coi.test.burnsmcd.app/');
 }
 
 async function loginWithValidCredentials(page) {
-  await test.step('Fill in username and click Next', async () => {
-    console.log('Loaded USERNAME:', process.env.USERNAME);
-    await page.getByPlaceholder('Email, phone, or Skype').fill(process.env.COI_USERNAME);
-    await page.getByRole('button', { name: 'Next' }).click();
-  });
+  console.log('Loaded USERNAME:', process.env.USERNAME);
+  await page.getByPlaceholder('Email, phone, or Skype').fill(process.env.COI_USERNAME);
+  await page.getByRole('button', { name: 'Next' }).click();
 
-  await test.step('Fill in password and click Sign in', async () => {
-    await page.getByPlaceholder('Password').fill(process.env.COI_PASSWORD);
-    await page.getByRole('button', { name: 'Sign in' }).click();
-  });
+  await page.getByPlaceholder('Password').fill(process.env.COI_PASSWORD);
+  await page.getByRole('button', { name: 'Sign in' }).click();
 
-  await test.step('Handle "Don’t show this again" and click Yes', async () => {
-    await page.getByLabel("Don't show this again").check();
-    await page.getByRole('button', { name: 'Yes' }).click();
-  });
+  await page.getByLabel("Don't show this again").check();
+  await page.getByRole('button', { name: 'Yes' }).click();
 
-  await test.step('Wait for dashboard to load and click Login', async () => {
-    await page.waitForTimeout(10000);
-    await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
-    await page.getByRole('button', { name: 'Login' }).click();
-  });
+  await page.waitForTimeout(10000);
+  await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
+  await page.getByRole('button', { name: 'Login' }).click();
 }
 //Login with invalid username
 async function loginWithInvalidUsername(page) {
@@ -122,7 +112,7 @@ async function verifyRecentPurchaseOrdersUI(page) {
   const landingPage = new ProjectLandingPage(page);
   await test.step('Verify Recent purchase orders UI elements', async () => {
     await page.waitForTimeout(10000);
-    await landingPage.verifyRecentPurchaseOrdersPage();
+    await landingPage.verifyRecentPurchaseOrdersCard();
   });
 }
   
@@ -159,7 +149,8 @@ async function VerifySearchprojectOrdersResultsTableHeaders(page) {
 async function openRecentPurchaseOrders(page) {
   const landingPage = new ProjectLandingPage(page);
   await test.step('Click on Recent Purchase Orders to open it', async () => {
-    await page.waitForTimeout(50000);
+    // Wait for the Recent Purchase Orders element to be visible before clicking
+    await landingPage.recentPurchaseOrdersBadge.waitFor({ state: 'visible', timeout: 20000 });
     await landingPage.openRecentPurchaseOrdersInHomepage();
   });
 } 
@@ -197,10 +188,21 @@ async function verifyPaginationForProjectsTable(page) {
 async function verifyPurchaseOrderDetailsPageUI(page) {
   const landingPage = new ProjectLandingPage(page);
   await test.step('User should be able to see COI History and Status section in PO details page', async () => {
-    await page.waitForTimeout(10000);
-     await landingPage.verifyPurchaseOrderDetailsPage();
+    //await page.waitForTimeout(50000);
+     await landingPage.PurchaseOrderDetailsPageUI();
   });
 }
+
+async function verifySortAtoZProjectsWithProjectNumberDropdown(page) {
+  const landingPage = new ProjectLandingPage(page);
+  await test.step('Verify Sort A to Z projects with project number dropdown', async () => {
+    await page.waitForTimeout(10000);
+    await landingPage.compareProjectNumberSortAToZ();
+  });
+}
+
+
+
 
 export {
   //Login page methods
@@ -225,7 +227,8 @@ export {
   navigateToHomepage,
   navigateBackToPurchaseOrders,
   verifyPaginationForProjectsTable,
-  verifyPurchaseOrderDetailsPageUI
+  verifyPurchaseOrderDetailsPageUI,
+  verifySortAtoZProjectsWithProjectNumberDropdown
 };
 
  
