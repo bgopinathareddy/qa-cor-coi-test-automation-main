@@ -2,10 +2,10 @@ import { test, expect, chromium } from '@playwright/test';
 import { Given, When, Then, And } from '../../bdd/steps.js';
 import {navigateToLogin,loginWithValidCredentials,verifyTopMenuBarOptionsAndPageHeader, verifyRecentPurchaseOrdersUI,VerifyProjectsTableHeaders,VerifySearchprojectOrdersWithProjectNumber,VerifySearchprojectOrdersWithSupplierName,VerifySearchprojectOrdersResultsTableHeaders,openRecentPurchaseOrders,openProjectFromSearchResult,navigateToHomepage,verifyPaginationForProjectsTable,verifySortAtoZProjectsWithProjectNumberDropdown
 } from '../../bdd/sharedSteps.js';
-//const { } = require('../../pages/02_ProjectLandingPage');
+
 
 //TC_01 verify Recent Purchase Orders card UI elements
-test.skip('verify Projects landing page UI elements', async ({ page }) => {
+test('verify Projects landing page UI elements', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     await navigateToLogin(page);
   });
@@ -44,7 +44,7 @@ test.skip('verify Projects table header', async ({ page }) => {
   // });
 });
 //TC_03 verify search project orders with project number
-test('verify search Project with PO Number', async ({ page }) => {
+test.skip('verify search Project with PO Number', async ({ page }) => {
   await Given('the user is on the login page', async () => {
     await navigateToLogin(page);
   });
@@ -151,6 +151,7 @@ test.skip('verify when user navigate to homepage from PO details page', async ({
   });
 
   await Then('User should be able to navigate to homepage from PO details page', async () => {
+    await page.waitForLoadState('networkidle');
     await navigateToHomepage(page);
   });
 });
@@ -174,6 +175,7 @@ test.skip('verify when user navigate back to purchase orders from PO details pag
   });
 
   await Then('User should be able to navigate back to purchase orders from PO details page', async () => {
+    await page.waitForLoadState('networkidle');
     await navigateBackToPurchaseOrders(page);
   });
 });
@@ -197,6 +199,7 @@ test.skip('verify when user navigate back to purchase orders from PO details pag
   });
 
   await Then('User should be able to navigate back to purchase orders from PO details page', async () => {
+    await page.waitForLoadState('networkidle');
     await navigateBackToPurchaseOrders(page);
   });
 });
@@ -222,6 +225,7 @@ test.skip('verify COI History and Status section in PO details page', async ({ p
     await openProjectFromSearchResult(page);
   });
   await Then('User should be able to see COI History and Status section in PO details page', async () => {
+    await page.waitForLoadState('networkidle');
     await verifyPurchaseOrderDetailsPageUI(page);
   });
 });

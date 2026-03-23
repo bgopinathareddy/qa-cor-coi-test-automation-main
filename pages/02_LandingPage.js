@@ -29,6 +29,7 @@ export default class ProjectLandingPage {
 
     // Table headers
     this.projectNumberHeader = page.locator("//span[contains(text(), 'Project Number')]");
+    this.projectNameHeader = page.locator("//span[contains(text(), 'Project Name')]");
     this.departmentHeader = page.locator("//span[contains(text(), 'Department')]");
     this.companyHeader = page.locator("//span[contains(text(), 'Company')]");
     this.locationHeader = page.locator("//span[contains(text(), 'Location')]");
@@ -130,12 +131,6 @@ this.projectNumberApplyButton = page.getByRole('button', { name: 'Apply' });
     });
   }
 
-  async clickBackToAllPurchaseOrders() {
-    await test.step('Click on Recent Purchase Orders heading', async () => {
-      await this.backToAllLink.click();
-    });
-  }
-
   async clickProjectsButton() {
     await test.step('Click Projects button', async () => {
       await this.projectsButton.click();
@@ -188,22 +183,7 @@ this.projectNumberApplyButton = page.getByRole('button', { name: 'Apply' });
   }
 
   // Purchase Order Details page methods
-  async PurchaseOrderDetailsPageUI() {
-    await test.step('Validate Purchase Order Details page', async () => {
-      await expect(this.backToAllLink).toBeVisible();
-      await expect(this.poDetailsSteps).toBeVisible();
-      await expect(this.poDetailsStep1).toBeVisible();
-      await expect(this.poDetailsStep2).toBeVisible();
-      await expect(this.poDetailsStep3).toBeVisible();
-      await expect(this.uploadCertificateButton).toBeVisible();
-      await expect(this.coiHistoryHeading).toBeVisible();
-      await expect(this.lastModifiedCell).toBeVisible();
-      await expect(this.createdCell).toBeVisible();
-      await expect(this.statusCell).toBeVisible();
-      await expect(this.actionCell).toBeVisible();
-    });
-  }
-
+  
   async clickPoDetailsHeading() {
     await test.step('Click PO Details heading', async () => {
       await this.poDetailsHeading.click();
@@ -254,7 +234,7 @@ async verifyProjectsTableColumnHeaders() {
     await test.step('Verify projects table column headers', async () => {
       //await expect(this.searchPoNumberButton).toBeVisible();
       await expect(this.projectNumberHeader).toBeVisible();
-      //await expect(this.searchSupplierNameButton).toBeVisible();
+      await expect(this.projectNameHeader).toBeVisible();
       await expect(this.departmentHeader).toBeVisible();
       await expect(this.companyHeader).toBeVisible();
       await expect(this.locationHeader).toBeVisible();
@@ -326,7 +306,7 @@ async openRecentPurchaseOrdersInHomepage() {
       // await this.page.getByTestId('po-row').first().getByRole('link', { name: 'Open' }).click();
       // //
       // // 2) If the entire row is the link with a long accessible name, match by key terms:
-      await this.page.getByRole('link', { name: /Ready For Review .* Open$/ }).first().click();
+      //await this.page.getByRole('link', { name: /Ready For Review .* Open$/ }).first().click();
 
       // // Simple fallback (least stable): click the first "Open" link.
       // await expect(this.firstOpenLink.first()).toBeVisible();
@@ -335,6 +315,8 @@ async openRecentPurchaseOrdersInHomepage() {
       // const firstCarouselElement = this.page.locator("//div[@class='carousel space-x-3']").first();
       // await expect(firstCarouselElement).toBeVisible();
       // await firstCarouselElement.click();
+      await expect(this.firstOpenLink.first()).toBeVisible();
+      await this.firstOpenLink.first().click();
     });
   }
 async openProjectFromSearchResultInHomepage() {

@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 import LoginPage from '../pages/01_LoginPage.js';
 import ProjectLandingPage from '../pages/02_LandingPage.js';
-
+import PODetailsPage from '../pages/03_PODetailsPage.js';
 //Login page methods
 async function navigateToLogin(page) {
   await page.goto(process.env.TEST_URL || 'https://coi.test.burnsmcd.app/');
@@ -169,14 +169,6 @@ async function navigateToHomepage(page) {
   });
 }
 
-async function navigateBackToPurchaseOrders(page) { 
-  const landingPage = new ProjectLandingPage(page);
-  await test.step('Navigate back to purchase orders from PO details page', async () => {
-    await page.waitForTimeout(10000);
-    await landingPage.clickBackToAllPurchaseOrders();
-  });
-}
-
 async function verifyPaginationForProjectsTable(page) {
   const landingPage = new ProjectLandingPage(page);
   await test.step('Verify pagination for projects table', async () => {
@@ -185,19 +177,27 @@ async function verifyPaginationForProjectsTable(page) {
   });
 }
 
-async function verifyPurchaseOrderDetailsPageUI(page) {
-  const landingPage = new ProjectLandingPage(page);
-  await test.step('User should be able to see COI History and Status section in PO details page', async () => {
-    //await page.waitForTimeout(50000);
-     await landingPage.PurchaseOrderDetailsPageUI();
-  });
-}
-
 async function verifySortAtoZProjectsWithProjectNumberDropdown(page) {
   const landingPage = new ProjectLandingPage(page);
   await test.step('Verify Sort A to Z projects with project number dropdown', async () => {
     await page.waitForTimeout(10000);
     await landingPage.compareProjectNumberSortAToZ();
+  });
+}
+
+// PODetails page methods
+async function navigateBackToPurchaseOrders(page) { 
+  const poDetailsPage = new PODetailsPage(page);
+  await test.step('Navigate back to purchase orders from PO details page', async () => {
+    await page.waitForTimeout(10000);
+    await poDetailsPage.clickBackToAllPurchaseOrders();
+  });
+}
+async function verifyPurchaseOrderDetailsPageUI(page) {
+  const poDetailsPage = new PODetailsPage(page);
+  await test.step('User should be able to see COI History and Status section in PO details page', async () => {
+    await page.waitForLoadState('networkidle');
+    await poDetailsPage.PurchaseOrderDetailsPageUI();
   });
 }
 
@@ -225,10 +225,12 @@ export {
   openRecentPurchaseOrders,
   openProjectFromSearchResult,
   navigateToHomepage,
-  navigateBackToPurchaseOrders,
   verifyPaginationForProjectsTable,
+  verifySortAtoZProjectsWithProjectNumberDropdown,
+
+  //PODetails page methods
   verifyPurchaseOrderDetailsPageUI,
-  verifySortAtoZProjectsWithProjectNumberDropdown
+  navigateBackToPurchaseOrders
 };
 
  
